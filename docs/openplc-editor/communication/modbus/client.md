@@ -92,7 +92,7 @@ The Remote Device screen is the same on a microcontroller board as on a vPLC. Th
 
 - **TCP/IP** is offered when the board's package enables the TCP master. The official packages do so on every board with a network (Ethernet, Wi-Fi or an Ethernet shield).
 - **RTU (Serial)** is offered when the board has a UART besides the one the editor's debugger uses. A board with a single UART offers TCP only when it has a network (Arduino Uno, Arduino Nano with an Ethernet shield), and its build needs the network enabled on the board's **Network** page. The Arduino Uno Q has no network in its package and offers no remote device at all.
-- On boards with little memory, such as the Arduino Uno and Nano (ATmega328P), the TCP master fits only small projects. When the program does not fit, the build fails and the console shows the compiler's report of the program storage and memory it needs.
+- On boards with little memory, such as the Arduino Uno and Nano (ATmega328P), the TCP master fits only small projects. When the program does not fit, the build fails and the console shows the compiler's report of the program storage and memory it needs. A build that succeeds with little free memory left can still stop at run time; keep a margin of free memory for local variables.
 - The **Serial Port** list shows the board's UARTs without the debugger's one. On an Arduino Mega, that is **Serial1**, **Serial2** and **Serial3**.
 
 ![Remote Device screen of a TCP device on an Arduino Mega: Transport TCP/IP, IP Address 192.168.10.21, Port 502, Reconnect checked with its help text, Timeout 1000 ms with the microcontroller help text, Slave ID 1, and the Board network settings link](images/remote-device-tcp-microcontroller.png)
