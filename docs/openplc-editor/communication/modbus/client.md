@@ -16,7 +16,7 @@ This lives under **Remote Devices** in the project tree, not under **Servers** (
 
 The new entry appears under **Remote Devices** in the tree. Click it to open the configuration editor.
 
-> **Which targets run remote devices.** Runtime v4 runs them over TCP and RTU. A microcontroller board runs them over TCP when its board package enables the TCP master (the official packages do so on every board with a network), and over RTU when it has a UART besides the one the editor's debugger uses (see [On a microcontroller board](#on-a-microcontroller-board)). The Simulator lists remote devices but does not run them, and Runtime v3 ignores them: both show a warning at build time and the build goes on.
+> **Which targets run remote devices.** Runtime v4 runs them over TCP and RTU. A microcontroller board runs them over TCP when its board package enables the TCP master (the official packages do so on every board with a network), and over RTU when it has a UART besides the one the editor's debugger uses (see [On a microcontroller board](#on-a-microcontroller-board)). Remote devices on microcontroller boards, the **Reconnect** setting and the RS-485 pin per UART come with OpenPLC Editor 4.5.0. The Simulator lists remote devices without running them: it shows a warning at build time and the build goes on, except that the build is refused when devices on one IP address and port disagree on Reconnect, or devices on one serial port disagree on their line settings (see [Build checks](#build-checks)). Runtime v3 ignores remote devices: it shows a warning and the build goes on.
 
 > **Warning:** Modbus has no authentication and no encryption. Any host on the same network or RS-485 bus can read the values, send forged answers or take over a slave's address. Keep the PLC, its Modbus slaves and the RS-485 bus on a segregated network that you control, never on the office network and never reachable from the internet.
 
@@ -62,7 +62,7 @@ All devices on one serial port share the bus, so they must use the same baud rat
 
 ## Reconnect
 
-**Reconnect** is a checkbox on TCP devices. It decides what the master does when the first connection to the device fails, or when an open connection is lost (the network reports the connection closed, reset or failing).
+**Reconnect** is a checkbox on TCP devices, from OpenPLC Editor 4.5.0, applied by Runtime v4 4.5.0 and later and by microcontroller boards. It decides what the master does when the first connection to the device fails, or when an open connection is lost (the network reports the connection closed, reset or failing).
 
 - **Checked:** the master keeps trying. It waits 2 s before the next attempt, then 1.5 times longer after each failed attempt, up to 30 s between attempts.
 - **Unchecked:** the master gives the device up. It does not contact the device again until you **Stop** then **Start** the PLC from the editor, or reset or power cycle the controller.
@@ -71,16 +71,18 @@ The help text under the checkbox says the same thing on every target.
 
 > **Warning:** With Reconnect unchecked, any brief network fault that drops the connection is enough to lose the device until the next Stop then Start or reset, and so is a reset sent by another host on the network. Check **Reconnect** for production devices.
 
+On Runtime v4 with Reconnect unchecked, a slave that loses power and restarts is also given up when it comes back: the first packet it sends after the restart resets the old connection, and that counts as a lost connection.
+
 Good to know:
 
-- A new TCP device starts with Reconnect unchecked. A TCP device from a project saved before the option existed opens with Reconnect checked, so it keeps retrying as before.
+- A new TCP device starts with Reconnect unchecked, or with the setting of the TCP devices already on its starting address (`127.0.0.1`, port `502`) when they all agree. Changing a device's IP address or port never changes its Reconnect: devices that share an IP address and port must agree, or the build is refused. A TCP device from a project saved before OpenPLC Editor 4.5.0 opens with Reconnect checked, so it keeps retrying as before.
 - A failed poll never gives a device up, on a microcontroller board or on Runtime v4. The next poll goes out on the group's cycle.
 - On a microcontroller board, each of these counts as one failed poll: an exception answer, no answer within the timeout, or an answer that does not match the request (the wrong slave ID, transaction ID or function code, more data than requested, or a bad checksum).
 - On Runtime v4, an exception answer counts as one failed poll. A request that gets no answer is sent again up to three times before the poll counts as failed, so a silent slave shows up after about four timeouts. Runtime v4 does not check every answer against its request: an answer with the wrong function code or with more data than requested can be taken as a valid answer, and its values reach your program.
 - Devices that share one IP address and port share one connection, so they must have the same Reconnect setting. Otherwise the build is refused.
 - While a device is failing or given up, its read groups follow their **Error Handling** (keep the last value or set to zero) and its write groups send nothing.
 - On Runtime v4 with Reconnect checked, the runtime also closes and reopens the connection after a failed poll. On a microcontroller board the connection stays open after a failed poll, whatever the Reconnect setting.
-- A Runtime v4 installed before this option existed ignores it and keeps retrying, even when the box is unchecked.
+- Runtime v4 4.4.0 and earlier ignore the setting and keep retrying, even when the box is unchecked. Runtime v4 4.5.0 and later apply it.
 
 ---
 
@@ -89,7 +91,7 @@ Good to know:
 The Remote Device screen is the same on a microcontroller board as on a vPLC. The board limits what the screen offers:
 
 - **TCP/IP** is offered when the board's package enables the TCP master. The official packages do so on every board with a network (Ethernet, Wi-Fi or an Ethernet shield).
-- **RTU (Serial)** is offered when the board has a UART besides the one the editor's debugger uses. A board with a single UART (Arduino Uno, Nano, Uno Q) offers TCP only.
+- **RTU (Serial)** is offered when the board has a UART besides the one the editor's debugger uses. A board with a single UART offers TCP only when it has a network (Arduino Uno, Arduino Nano with an Ethernet shield), and its build needs the network enabled on the board's **Network** page. The Arduino Uno Q has no network in its package and offers no remote device at all.
 - The **Serial Port** list shows the board's UARTs without the debugger's one. On an Arduino Mega, that is **Serial1**, **Serial2** and **Serial3**.
 
 ![Remote Device screen of a TCP device on an Arduino Mega: Transport TCP/IP, IP Address 192.168.10.21, Port 502, Reconnect checked with its help text, Timeout 1000 ms with the microcontroller help text, Slave ID 1, and the Board network settings link](images/remote-device-tcp-microcontroller.png)
@@ -122,11 +124,13 @@ An RS-485 transceiver needs a pin that switches it between transmit and receive.
 - **Bare boards** (an Arduino or an ESP32 wired to an external transceiver module): wire the transceiver's DE and RE pins together to a free GPIO, then enter that GPIO in the RS-485 EN Pin field of the UART the transceiver is on. The firmware drives the pin high while it transmits and low while it listens. Leave the field empty for a UART with no transceiver, or with a transceiver that switches direction by itself.
 - **Controllers with built-in RS-485:** the board package fixes the pin. The Serial page shows no field for that UART, and the fixed pin is used when you build.
 
+On a microcontroller board the line goes back to receive on the first pass of the Modbus master after the request has left, not at once. With a long PLC scan or a slow bus, the slave's answer can start while the board still transmits, and that poll fails: at 9600 baud a character takes about 1 ms, and a slave may start answering about 4 ms after the request. Keep the scan short or the baud rate higher.
+
 A pin is a pin number or a port-pin name: up to two capital letters followed by one to three digits, such as `2`, `A0` or `PA14`. The Serial page shows an error under the fields and does not save a value that does not match.
 
 ![Serial page of an Arduino Mega with "d4" typed for Serial2 and the error "RS-485 pin of Serial2 must be up to two capital letters followed by one to three digits, such as 22, A0 or PA14."](images/board-serial-rs485-pin-error.png)
 
-**Projects from an older editor.** Older projects have a single RS-485 pin for the whole board. When the board's package takes one pin per UART, that pin moves to the UART your Modbus RTU server uses. If the project has no Modbus RTU server, the old pin stays in the project but is not shown on any UART and is not used when you build. Set the pin on the right UART: the first pin you set replaces the old one. If you add an RTU device behind an RS-485 transceiver, check that its UART has a pin.
+**Projects from OpenPLC Editor 4.4 and earlier.** Older projects have a single RS-485 pin for the whole board. When the board's package takes one pin per UART, that pin moves to the UART your Modbus RTU server uses. If the project has no Modbus RTU server, the old pin stays in the project but is not shown on any UART and is not used when you build. Set the pin on the right UART: the first pin you set replaces the old one. If you add an RTU device behind an RS-485 transceiver, check that its UART has a pin.
 
 ---
 
@@ -167,7 +171,7 @@ Field by field:
 | Field | Notes |
 |---|---|
 | **Name** | Your label. The points inside the group are auto-named `<name>_0`, `<name>_1`, …, but you can rename them later. |
-| **Function Code** | Pick one of the 6 supported codes (see below). Determines whether this group reads or writes, and what kind of memory it targets. |
+| **Function Code** | Pick one of the 8 supported codes (see below). Determines whether this group reads or writes, and what kind of memory it targets. |
 | **Cycle Time (ms)** | How often the master issues this request. `100` is a reasonable default; `1000` is gentler on slow slaves. The runtime pipelines all groups; cycles don't need to be aligned. |
 | **Offset** | The Modbus address on the **remote** where this read/write starts. The remote's address space, not yours. |
 | **Length** | How many addresses to read/write per cycle. The runtime creates `Length` I/O points within the group. |
@@ -175,9 +179,9 @@ Field by field:
 
 ### Function codes
 
-The modal's Function Code dropdown lists six options:
+The modal's Function Code dropdown lists eight options; it shows six at a time, so scroll it to see the others:
 
-![Function Code dropdown expanded: Read Coils (FC 1), Read Discrete Inputs (FC 2), Read Holding Registers (FC 3) (highlighted), Read Input Registers (FC 4), Write Single Coil (FC 5), Write Single Register (FC 6)](images/new-io-group-function-codes.png)
+![New IO Group modal with the Function Code dropdown open and scrolled to its end: Read Holding Registers (FC 3) (selected), Read Input Registers (FC 4), Write Single Coil (FC 5), Write Single Register (FC 6), Write Multiple Coils (FC 15) and Write Multiple Registers (FC 16); Read Coils (FC 1) and Read Discrete Inputs (FC 2) are above, reached by scrolling up](images/new-io-group-function-codes.png)
 
 | FC | Direction | Reads / Writes | Use when |
 |---|---|---|---|
@@ -187,8 +191,8 @@ The modal's Function Code dropdown lists six options:
 | **FC 4** Read Input Registers | Read | 16-bit, read-only | Polling sensor analogs the remote exposes as read-only |
 | **FC 5** Write Single Coil | Write | One bit per cycle | Toggling a single output (start/stop bit) |
 | **FC 6** Write Single Register | Write | One 16-bit per cycle | Writing a setpoint or command word |
-
-For **block writes** (Write Multiple Coils / Write Multiple Registers, FC 15 / FC 16), use multiple write groups, or stage values to a holding-register block on the remote that it then atomically applies.
+| **FC 15** Write Multiple Coils | Write | Bits, several in one request | Writing a block of output bits in one request |
+| **FC 16** Write Multiple Registers | Write | 16-bit, several in one request | Writing a block of setpoints or command words in one request |
 
 ### Worked example, polling a single holding register
 
@@ -261,7 +265,7 @@ If the slave already has a value that changes while it is healthy, such as a hea
 
 ## Troubleshooting
 
-**No Modbus in the Remote Device protocol list.** The active target cannot run a Modbus master: it has no network declared and no UART besides the debugger's. Use Runtime v4, or a board with a network or a second UART.
+**No Remote Device entry in the `+` menu.** The active target runs neither a Modbus master nor EtherCAT, for example the Arduino Uno Q, which has no network and no UART besides the debugger's. Use Runtime v4, or a board with a network or a second UART. On a target that runs EtherCAT but no Modbus master, **Modbus** is greyed out in the Remote Device protocol list.
 
 **A TCP device stopped and never came back.** Its Reconnect box is unchecked, and the connection failed or dropped once. **Stop** then **Start** the PLC to try it again, and check **Reconnect** for that device.
 
