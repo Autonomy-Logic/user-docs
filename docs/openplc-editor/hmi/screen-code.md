@@ -79,7 +79,7 @@ END_IF;
 
 Each widget reports what the operator did through its outputs, such as **Clicked**, **Pressed**, **Changed** and **NewValue**. A **Changed** or **Clicked** output is TRUE for one frame only, so code inside the IF runs once per press.
 
-> **Warning:** Screen code runs on the operator's display, not in the PLC. Put interlocks and safety conditions in the PLC program, never only in a screen. The device does enforce the limits you set on controls (like a numeric entry's MinValue and MaxValue) and which roles may open the screen.
+> **Warning:** Screen code runs on the operator's display, not in the PLC. Put interlocks and safety conditions in the PLC program, never only in a screen. The device does enforce which roles may open the screen, and the limits you set on a control's properties card (like a NumericInput's MinValue and MaxValue). A limit that screen code assigns, such as `NumericInput1.MaxValue := ...`, is not enforced on the device.
 
 ---
 

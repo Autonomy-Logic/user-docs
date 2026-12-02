@@ -53,6 +53,7 @@ After the first user exists, connecting opens a standard **Login** dialog. Use t
 - The **PLC Logs** tab appears in the console, streaming the runtime's log feed.
 - **Build options** offers **Build & Upload** and **Clean Upload** in addition to **Build only**.
 - The Edge Devices card shows live runtime stats (CPU, memory, uptime) for the connected vPLC.
+- Once you upload a project with HMI screens, operators open them in a browser at `https://<device IP>:8443/hmi/` and sign in with a device account. See **[Running the HMI](hmi/running-the-hmi)**.
 
 ## Status polling
 
@@ -87,3 +88,4 @@ The connection may have dropped during the build. Confirm the Edge Device is sti
 - **[Build options](building-deploying/project-compilation)**: what each build mode does.
 - **[Debugger](building-deploying/debugger)**: live variable inspection on a connected vPLC.
 - **[Console & PLC Logs](workspace-overview/console-debugging)**: reading the streams from your runtime.
+- **[Running the HMI](hmi/running-the-hmi)**: opening your HMI screens in a browser on a Runtime v4 device.

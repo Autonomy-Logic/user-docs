@@ -73,13 +73,13 @@ The password fields start filled with a masked placeholder so the form looks pop
 
 Changing your own password keeps the editor connected: it signs in again with the new password by itself. Your other sessions on the device, such as an HMI display signed in with the same account, end and have to sign in again.
 
-**Someone else's account** can be given a new password without their current one, which is what lets an administrator reset a forgotten password. Changing an account's password, role or name, or deleting it, ends every session of that account on the device.
+**Someone else's account** can be given a new password without their current one, which is what lets an administrator reset a forgotten password. Changing an account's password or role, or deleting it, ends every session of that account on the device.
 
 If your own account is changed or deleted from somewhere else while you are connected, the editor picks up the new role the next time it signs in, or disconnects and tells you that the device refused to sign you in again because your account was deleted or its password was changed.
 
 ### The last administrator is protected
 
-A device must keep at least one administrator, so the runtime refuses to demote the only one, answering *"Cannot demote the last remaining admin"*. Promote a second administrator first, then demote the original. An administrator also cannot change their own role or delete their own account: another administrator has to do it.
+A device must keep at least one administrator, so the runtime refuses to demote the only one, answering *"Cannot demote the last remaining admin"*. Promote a second administrator first, then demote the original. An administrator also cannot delete their own account: another administrator has to do it.
 
 ## Deleting an account
 

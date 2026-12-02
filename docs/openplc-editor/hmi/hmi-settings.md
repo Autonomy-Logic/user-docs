@@ -28,7 +28,7 @@ The grid decides which accounts can open each screen. A row is a screen, a colum
 
 A new screen is visible to Admin and Engineer only. Tick it for Operator or Viewer when it is ready for them.
 
-The device enforces the grid. An account that may not open a screen cannot reach it, even by navigating from another screen, and does not receive its values. When a role may open none of the screens, the display says so after signing in.
+The device enforces the grid. An account that may not open a screen cannot reach it, even by navigating from another screen, and does not receive its values.
 
 What each role may do outside the HMI (upload programs, debug, manage accounts) is described in [User management](../building-deploying/user-management).
 

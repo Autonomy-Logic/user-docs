@@ -95,7 +95,7 @@ A widget only accepts a variable of a type it can show. Dropping a REAL on a lam
 Controls show a variable and write it when the operator uses them. Add a second row for them:
 
 1. Select the screen's container on the **Layers** tab and double-click **Vertical stack**.
-2. Select the new row and double-click **Button** twice and **Numeric entry** once.
+2. Select the new row and double-click **Button** twice and **NumericInput** (a numeric entry) once.
 3. Set the buttons' **Text** to `Start` and `Stop`.
 4. Drag **StartPump** onto the Start button, **StopPump** onto the Stop button and **Setpoint** onto the numeric entry.
 
@@ -125,7 +125,7 @@ For the tank station, on the **Style** tab:
 - Tank: **Caption** `Level`, **Unit** `m`, **MaxValue** `10.0`. The tank now fills to 6.4 of 10.
 - Gauge: **Caption** `Pressure`, **Unit** `bar`, **MaxValue** `10.0`.
 - Lamp: **Caption** `Pump running`.
-- Numeric entry: **Caption** `Setpoint`, **Unit** `m`, **MinValue** `0.0`, **MaxValue** `10.0`. Operators cannot enter a setpoint outside these limits.
+- NumericInput: **Caption** `Setpoint`, **Unit** `m`, **MinValue** `0.0`, **MaxValue** `10.0`. Operators cannot enter a setpoint outside these limits, and the device refuses one sent another way.
 - Title: **Size** `24`, **Font** `Bold`.
 - Stop button: **AccentColor** `Danger`, so it stands out in red.
 
