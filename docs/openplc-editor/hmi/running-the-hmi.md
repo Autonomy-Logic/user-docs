@@ -12,7 +12,7 @@ Connect to the device and upload as usual: **Build options**, then **Build and u
 
 ![The editor after Build and upload: the console at the bottom shows Compilation complete and Upload complete](images/upload-complete.png)
 
-You need OpenPLC Runtime **4.4.0 or newer**. An older runtime refuses the upload with *This project has HMI screens, but the runtime on this device does not support them.* Update the runtime, or remove the screens to upload the program alone.
+The runtime on the device must support HMI screens. A runtime that does not refuses the upload with *This project has HMI screens, but the runtime on this device does not support them.* Update the runtime, or remove the screens to upload the program alone.
 
 Uploading a project without screens removes the HMI from the device.
 
