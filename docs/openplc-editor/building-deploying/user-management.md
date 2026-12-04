@@ -10,7 +10,7 @@ Accounts belong to the device. They do not travel with the project, and two peop
 
 ## When the screen appears
 
-The leaf is in the tree when you are **connected to a device** running **runtime 4.1.9 or newer**. Older runtimes predate the account roles this screen manages.
+The leaf is in the tree when you are **connected to a device**.
 
 Opening it without a connection shows: *"You are not connected to a runtime. Connect to the runtime to manage its users."*
 
@@ -22,7 +22,7 @@ A brand-new runtime has no accounts, and until it has one anybody on the network
 
 ## The four roles
 
-From runtime 4.4.0, accounts have one of four roles. Two are for the people who build and maintain the program, two are for the people who run the machine through its [HMI](../hmi/overview).
+Accounts have one of four roles. Two are for the people who build and maintain the program, two are for the people who run the machine through its [HMI](../hmi/overview).
 
 | | **Admin** | **Engineer** | **Operator** | **Viewer** |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ From runtime 4.4.0, accounts have one of four roles. Two are for the people who 
 
 Which HMI screens each role may open is set per screen in [HMI Settings](../hmi/hmi-settings). On the screens it may open, a role can use every control the screen offers.
 
-Accounts that existed before 4.4.0 with the role *User* become **Engineers**, with the same rights they had.
+An account that had the older role *User* becomes an **Engineer**, with the same rights it had.
 
 > **Tip:** Give each person their own account with the lowest role that does the job. A wall display that only shows values gets a Viewer account; the person who acknowledges alarms gets an Operator account.
 
@@ -90,10 +90,6 @@ Deleting an account does not disturb the running program. It only removes that a
 ## Signed in as an Operator or a Viewer
 
 When you connect the editor with an Operator or Viewer account, the editor still opens the project and shows the device's status, but the actions the role may not use are disabled. Hovering one says why, for example *Your role (operator) can't upload programs*. **Build only** stays available, since it does not touch the device.
-
-## Older runtimes
-
-On a runtime older than 4.4.0, the screen works the same way, with two roles only: **Admin** and **Engineer** (the runtime's *User*). The role choices offer only those two.
 
 ## Related
 

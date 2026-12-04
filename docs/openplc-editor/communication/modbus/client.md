@@ -16,7 +16,7 @@ This lives under **Remote Devices** in the project tree, not under **Servers** (
 
 The new entry appears under **Remote Devices** in the tree. Click it to open the configuration editor.
 
-> **Which targets run remote devices.** Runtime v4 runs them over TCP and RTU. A microcontroller board runs them over TCP when its board package enables the TCP master (the official packages do so on every board with a network), and over RTU when it has a UART besides the one the editor's debugger uses (see [On a microcontroller board](#on-a-microcontroller-board)). Remote devices on microcontroller boards, the **Reconnect** setting and the RS-485 pin per UART come with OpenPLC Editor 4.5.0. The Simulator lists remote devices without running them: it shows a warning at build time and the build goes on, except that the build is refused when devices on one IP address and port disagree on Reconnect, or devices on one serial port disagree on their line settings (see [Build checks](#build-checks)). Runtime v3 ignores remote devices: it shows a warning and the build goes on.
+> **Which targets run remote devices.** Runtime v4 runs them over TCP and RTU. A microcontroller board runs them over TCP when its board package enables the TCP master (the official packages do so on every board with a network), and over RTU when it has a UART besides the one the editor's debugger uses (see [On a microcontroller board](#on-a-microcontroller-board)). The Simulator lists remote devices without running them: it shows a warning at build time and the build goes on, except that the build is refused when devices on one IP address and port disagree on Reconnect, or devices on one serial port disagree on their line settings (see [Build checks](#build-checks)). Runtime v3 ignores remote devices: it shows a warning and the build goes on.
 
 > **Warning:** Modbus has no authentication and no encryption. Any host on the same network or RS-485 bus can read the values, send forged answers or take over a slave's address. Keep the PLC, its Modbus slaves and the RS-485 bus on a segregated network that you control, never on the office network and never reachable from the internet.
 
@@ -62,7 +62,7 @@ All devices on one serial port share the bus, so they must use the same baud rat
 
 ## Reconnect
 
-**Reconnect** is a checkbox on TCP devices, from OpenPLC Editor 4.5.0, applied by Runtime v4 4.5.0 and later and by microcontroller boards. It decides what the master does when the first connection to the device fails, or when an open connection is lost (the network reports the connection closed, reset or failing).
+**Reconnect** is a checkbox on TCP devices. It decides what the master does when the first connection to the device fails, or when an open connection is lost (the network reports the connection closed, reset or failing).
 
 - **Checked:** the master keeps trying. It waits 2 s before the next attempt, then 1.5 times longer after each failed attempt, up to 30 s between attempts.
 - **Unchecked:** the master gives the device up. It does not contact the device again until you **Stop** then **Start** the PLC from the editor, or reset or power cycle the controller.
@@ -75,14 +75,13 @@ On Runtime v4 with Reconnect unchecked, a slave that loses power and restarts is
 
 Good to know:
 
-- A new TCP device starts with Reconnect unchecked, or with the setting of the TCP devices already on its starting address (`127.0.0.1`, port `502`) when they all agree. Changing a device's IP address or port never changes its Reconnect: devices that share an IP address and port must agree, or the build is refused. A TCP device from a project saved before OpenPLC Editor 4.5.0 opens with Reconnect checked, so it keeps retrying as before.
+- A new TCP device starts with Reconnect unchecked, or with the setting of the TCP devices already on its starting address (`127.0.0.1`, port `502`) when they all agree. Changing a device's IP address or port never changes its Reconnect: devices that share an IP address and port must agree, or the build is refused. A TCP device from an older project that has no Reconnect setting opens with Reconnect checked, so it keeps retrying.
 - A failed poll never gives a device up, on a microcontroller board or on Runtime v4. The next poll goes out on the group's cycle.
 - On a microcontroller board, each of these counts as one failed poll: an exception answer, no answer within the timeout, or an answer that does not match the request (the wrong slave ID, transaction ID or function code, more data than requested, or a bad checksum).
 - On Runtime v4, an exception answer counts as one failed poll. A request that gets no answer is sent again up to three times before the poll counts as failed, so a silent slave shows up after about four timeouts. Runtime v4 does not check every answer against its request: an answer with the wrong function code or with more data than requested can be taken as a valid answer, and its values reach your program.
 - Devices that share one IP address and port share one connection, so they must have the same Reconnect setting. Otherwise the build is refused.
 - While a device is failing or given up, its read groups follow their **Error Handling** (keep the last value or set to zero) and its write groups send nothing.
 - On Runtime v4 with Reconnect checked, the runtime also closes and reopens the connection after a failed poll. On a microcontroller board the connection stays open after a failed poll, whatever the Reconnect setting.
-- Runtime v4 4.4.0 and earlier ignore the setting and keep retrying, even when the box is unchecked. Runtime v4 4.5.0 and later apply it.
 
 ---
 
@@ -131,7 +130,7 @@ A pin is a pin number or a port-pin name: up to two capital letters followed by 
 
 ![Serial page of an Arduino Mega with "d4" typed for Serial2 and the error "RS-485 pin of Serial2 must be up to two capital letters followed by one to three digits, such as 22, A0 or PA14."](images/board-serial-rs485-pin-error.png)
 
-**Projects from OpenPLC Editor 4.4 and earlier.** Older projects have a single RS-485 pin for the whole board. When the board's package takes one pin per UART, that pin moves to the UART your Modbus RTU server uses. If the project has no Modbus RTU server, the old pin stays in the project but is not shown on any UART and is not used when you build. Set the pin on the right UART: the first pin you set replaces the old one. If you add an RTU device behind an RS-485 transceiver, check that its UART has a pin.
+**Projects with one RS-485 pin for the board.** Older projects have a single RS-485 pin for the whole board. When the board's package takes one pin per UART, that pin moves to the UART your Modbus RTU server uses. If the project has no Modbus RTU server, the old pin stays in the project but is not shown on any UART and is not used when you build. Set the pin on the right UART: the first pin you set replaces the old one. If you add an RTU device behind an RS-485 transceiver, check that its UART has a pin.
 
 ---
 
