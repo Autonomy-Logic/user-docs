@@ -4,7 +4,7 @@
 
 It lives under the **Device** branch of the project tree.
 
-![The Runtime Status screen for vPLC 01 on the SLM-RP4 Device. A header reading "Runtime Status" with the Device and vPLC names beneath it, and a grid of fields: Runtime version v4.2.2, Device Agent v1.7.1, Host SLM-RP4, Operating system Linux 6.8.0-64-generic, Kernel 6.8.0-64-generic, Architecture not reported, CPU cores 4, Memory 3.8 GB. Below the header, the Scan Cycle Statistics table for TASK0 with zero overruns, and the EtherCAT Bus Statistics table](../images/runtime-status-mainscreen.png)
+![The Runtime Status screen for vPLC 01 on the SLM-RP4 Device. A header reading "Runtime Status" with the Device and vPLC names beneath it, and a grid of fields: Runtime version, Device Agent version, Host SLM-RP4, Operating system Linux 6.8.0-64-generic, Kernel 6.8.0-64-generic, Architecture not reported, CPU cores 4, Memory 3.8 GB. Below the header, the Scan Cycle Statistics table for TASK0 with zero overruns, and the EtherCAT Bus Statistics table](../images/runtime-status-mainscreen.png)
 
 > **If you have used the statistics before, this is where they went.** The scan-cycle, EtherCAT and plugin tables used to sit at the bottom of the **Edge Devices** screen in the web editor, and at the bottom of the **Device Configuration** screen in the desktop editor. They were never configuration, and on the desktop you had to scroll past a pin-mapping table to reach them. They are unchanged; they simply have their own screen now.
 
@@ -58,7 +58,7 @@ The **Change runtime version** button installs a different OpenPLC runtime on th
 
 ### Picking a version
 
-![The Change Runtime Version dialog. It explains that the device downloads the version you choose and restarts its runtime, and that installing an older version is supported. A Version dropdown is open, listing v4.2.2 (installed), v4.2.1, v4.2.0, v4.1.10, v4.1.9, v4.1.8, v4.1.7 and v4.1.6](../images/change-runtime-version-modal.png)
+![The Change Runtime Version dialog. It explains that the device downloads the version you choose and restarts its runtime, and that installing an older version is supported. A Version dropdown is open, listing the installed version, marked (installed), followed by older versions](../images/change-runtime-version-modal.png)
 
 The list is populated from the published runtime releases, newest first. The version already on the device is marked **(installed)** and cannot be chosen, since installing what is already there would do nothing.
 
@@ -68,7 +68,7 @@ If the release list cannot be fetched, the dropdown is replaced by a field you c
 
 ### While it installs
 
-![The same dialog mid-install. The Version field shows v4.2.1 with "Currently running v4.2.2" beneath it, a progress bar reads "Downloading v4.2.1 — Downloading" at 38%, and a note says the device continues on its own if you close the editor and that on a slow connection this can take several minutes. The buttons read Cancel and Installing…](../images/change-runtime-version-installing.png)
+![The same dialog mid-install. The Version field shows the chosen version with the currently running version beneath it, a progress bar shows the download at 38%, and a note says the device continues on its own if you close the editor and that on a slow connection this can take several minutes. The buttons read Cancel and Installing…](../images/change-runtime-version-installing.png)
 
 The device does the work: it downloads the image, replaces the runtime and then waits to confirm the new one starts. The dialog follows along and reports the stage it has reached:
 

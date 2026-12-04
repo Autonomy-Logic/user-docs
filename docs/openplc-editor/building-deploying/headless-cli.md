@@ -38,7 +38,7 @@ A build image that never launches the GUI has nowhere to get the launcher from, 
 
 ```sh
 # Linux (AppImage)
-./'OpenPLC Editor-4.2.2.AppImage' --cli install-cli
+./OpenPLC\ Editor-*.AppImage --cli install-cli
 
 # macOS
 '/Applications/OpenPLC Editor.app/Contents/MacOS/OpenPLC Editor' --cli install-cli
@@ -62,8 +62,8 @@ Installing from the mounted `.dmg` does not work, and the application says so ra
 The editor ships as an AppImage, which is mounted at a new temporary path every time it starts, so the launcher points at the **`.AppImage` file itself**. Put the file where you intend to keep it before opening it the first time. If you move it later, open it again, or re-run the `--cli install-cli` form above.
 
 ```sh
-chmod +x 'OpenPLC Editor-4.2.2.AppImage'
-./'OpenPLC Editor-4.2.2.AppImage'          # opening it once is what installs the launcher
+chmod +x OpenPLC\ Editor-*.AppImage
+./OpenPLC\ Editor-*.AppImage          # opening it once is what installs the launcher
 openplc-cli --version
 ```
 

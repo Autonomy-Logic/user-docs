@@ -25,7 +25,7 @@ The wizard opens on a dedicated page. A 3-step indicator at the top shows the fl
 
 The runtime dropdown lists every version in the catalog, and marks each one **Downloaded** or **Not downloaded** on this Device. Pre-release builds carry a **(Pre-release)** tag, and the newest downloaded stable build is labeled **Latest**:
 
-![Runtime version dropdown: v4.2.4 - Latest, Downloaded, followed by v4.2.3, v4.2.2, v4.2.1, v4.2.0 and v4.1.10, all Not downloaded and greyed out](images/new-vplc-runtime-dropdown.png)
+![Runtime version dropdown: the newest version labeled Latest and Downloaded, followed by older versions, all Not downloaded and greyed out](images/new-vplc-runtime-dropdown.png)
 
 Each version corresponds to a specific build of the runtime container. Versions that are not downloaded stay visible but cannot be picked: to use one, download it first from the Device's **Runtime Images** tab (see **[Device detail](../devices/device-detail)**). Creating the vPLC from an image already on the Device is what keeps creation fast. If no image is downloaded yet, as on a Device that was just linked, the dropdown has nothing to select and the wizard says so: download a version first, then start the wizard again.
 

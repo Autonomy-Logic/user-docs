@@ -45,7 +45,7 @@ The third case stays selectable on purpose. A device that said nothing has not t
 
 ![The dialog's sign-in step: "Sign in to 192.168.2.4. Retrieving a project requires an administrator account on that device." above Username and Password fields, with "Sign in and retrieve" and Cancel buttons](../images/retrieve-project-signin.png)
 
-**Retrieving requires an administrator account on that device.** A `User`-role account can sign in to the runtime but cannot pull the stored project down. See **[User management](user-management)**.
+**Retrieving requires an administrator account on that device.** An Engineer, Operator or Viewer account can sign in to the runtime but cannot pull the stored project down. See **[User management](user-management)**.
 
 If you are **already connected to the device you picked**, this step is skipped entirely and retrieval starts at once, because the session you are holding is the right one.
 
