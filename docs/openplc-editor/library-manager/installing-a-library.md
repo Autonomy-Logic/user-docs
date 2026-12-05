@@ -44,6 +44,22 @@ With the library enabled, its functions and function blocks are:
 - available in the variables editor's type picker, and
 - drag-and-droppable into Ladder and Function Block Diagram bodies.
 
+### Using the library's global variables
+
+If the library ships [global variables](creating-a-library#sharing-global-variables), your project can read them as soon as the library is enabled. Write the list name, a dot, and the member name, exactly as inside the library:
+
+```iecst
+IF Motors.Fault THEN
+    speed := 0;
+ELSE
+    speed := Motors.SpeedSetpoint;
+END_IF;
+```
+
+You do not declare these variables in your project. They are not listed in the side panel, so type the qualified name where you use it.
+
+> **Warning:** Libraries built with earlier versions of the editor did not include their global variables. If you recreated a library's global variables by hand in your project to work around that, delete those copies once the library has been rebuilt and you have installed the new `.stlib`. If you keep them, the program build fails with a redefinition error on the variable's name.
+
 ## The "Missing libraries" prompt
 
 If you open a project that **enables** a library which is **not installed** on your system, for example a project a colleague shared, the editor warns you up front:
@@ -51,6 +67,25 @@ If you open a project that **enables** a library which is **not installed** on y
 ![The "Missing libraries" dialog. It states the project enables demo-utils-library v0.1.0 which is not installed, and offers "Open Library Manager", "Search the internet…", and "Dismiss"](images/missing-libraries.png)
 
 The project still opens, but compilation will fail until the library is available. Click **Open Library Manager** to install it (from the catalogue or a file), or **Dismiss** to deal with it later.
+
+### Removing a missing library from the project
+
+If the project no longer needs the library (for example you uninstalled it on purpose), you can remove it from the project instead of installing it.
+
+1. Open the Library Manager (click **Open Library Manager** in the dialog, or **+ Manage libraries…** at the bottom of the side panel) and switch to the **Project Libraries** tab.
+2. The **Missing libraries** box lists every library the project enables but your editor does not have, with its version. Click the **−** button next to the library you want to remove.
+
+   ![The Project Libraries tab with the Missing libraries box listing demo-utils-library v0.1.0 and motion-helpers v1.2.0, each with a remove button on the right](images/missing-libraries-callout.png)
+
+3. The library leaves the list right away. When you remove the last one, the box disappears.
+
+   ![The Project Libraries tab after both missing libraries were removed. Only the bundled libraries are listed and the Missing libraries box is gone](images/missing-libraries-removed.png)
+
+4. Save the project.
+
+The project no longer requires the library, so it builds without it, and the **Missing libraries** dialog does not come back the next time you open the project.
+
+> **Warning:** If your program still uses blocks from the removed library, the build reports them as errors. Replace those blocks, or install the library and add it back to the project.
 
 ## What's next
 
