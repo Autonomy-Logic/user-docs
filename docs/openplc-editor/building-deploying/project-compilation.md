@@ -5,8 +5,8 @@ The **Build options** icon in the activity bar (the download icon, between Zoom 
 | Action | What it does |
 |---|---|
 | **Build only** | Compile the project. Doesn't touch the connected vPLC. Useful for quick syntax checks without redeploying. |
-| **Build & Upload** | Compile, then HTTP-upload the result to the connected vPLC. Doesn't start the PLC; you press **Play** for that. Disabled if you're not connected. |
-| **Clean Upload** | Force a full rebuild (discards build cache) and then upload. Use when something seems off and you suspect the cache. Disabled if you're not connected. |
+| **Build & Upload** | Compile, then HTTP-upload the result to the connected vPLC. Doesn't start the PLC; you press **Play** for that. If you're not connected to the selected vPLC, the editor asks you to log in to it first and then uploads. |
+| **Clean Upload** | Force a full rebuild (discards build cache) and then upload. Use when something seems off and you suspect the cache. Connects first when needed, like **Build & Upload**. |
 
 ## The build pipeline
 
@@ -37,7 +37,7 @@ Typical compile errors and what they mean:
 
 The **Simulator** is selected by default, so **Build & Upload** is always available, even without a vPLC on an Edge Device. The "upload" step loads the firmware into the in-browser emulator.
 
-If you've selected a vPLC and then disconnected, `Build & Upload` and `Clean Upload` are disabled until you reconnect. Click **Edge Devices**, log back in, and they come back. (Or switch back to the Simulator and you don't need a connection at all.)
+If a vPLC is your target and you're not connected to it, `Build & Upload` and `Clean Upload` open the vPLC's login first and upload once you're logged in, so you don't need to go back to **Edge Devices** to connect. Cancel the login and nothing is uploaded. (Or switch back to the Simulator and you don't need a connection at all.)
 
 You can also **Build only** any time. This validates your code and produces the artifacts without loading them anywhere.
 
