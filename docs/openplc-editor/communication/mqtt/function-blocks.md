@@ -69,6 +69,12 @@ For an overview and a first program, see [MQTT Client](README).
 
 `DONE` or `ERROR` is set when the job ends and stays set while `EXECUTE` stays TRUE, for at least one call. A QoS 1 message the broker does not acknowledge within 10 seconds ends with error code 15. A publish while the client is not connected ends at once with error code 10; it is not sent later.
 
+A rising edge of `EXECUTE` while `BUSY` is TRUE is ignored: nothing is sent and no error is set. Wait for `DONE` or `ERROR` before the next rising edge.
+
+### Jobs in flight
+
+Each connection holds a limited number of publish and unsubscribe requests that have started and not yet ended: 32 on Runtime v4 and 4 on microcontroller boards. A finished request no longer counts. One more publish or unsubscribe while the limit is reached ends at once with error code 13 (limit reached). Subscriptions do not count against this limit; they have their own limit per connection (see [Targets and limits](README#targets-and-limits)).
+
 ---
 
 ## MQTT_SUBSCRIBE
@@ -118,6 +124,8 @@ How a subscription lives:
 
 Its outputs are the same as those of **MQTT_PUBLISH**: `DONE`, `BUSY`, `ERROR` and `ERROR_ID`.
 
+As with **MQTT_PUBLISH**, a rising edge of `EXECUTE` while `BUSY` is TRUE is ignored, with nothing sent and no error set, so wait for `DONE` or `ERROR` before the next rising edge. An unsubscribe counts against the [jobs in flight](#jobs-in-flight) of its connection.
+
 ---
 
 ## Text lengths
@@ -146,7 +154,7 @@ Every STRING input and output has a fixed length set by the target (see [Targets
 | 10 | Not connected | MQTT_PUBLISH, MQTT_SUBSCRIBE, MQTT_UNSUBSCRIBE |
 | 11 | Too long | All blocks |
 | 12 | Queue overflow | MQTT_SUBSCRIBE |
-| 13 | Connection or subscription limit reached | All blocks |
+| 13 | Connection, subscription or jobs-in-flight limit reached | All blocks |
 | 14 | Subscription refused by the broker | MQTT_SUBSCRIBE |
 | 15 | Acknowledgement timeout | MQTT_PUBLISH, MQTT_SUBSCRIBE, MQTT_UNSUBSCRIBE |
 | 16 | Protocol violation by the broker | MQTT_CLIENT |
