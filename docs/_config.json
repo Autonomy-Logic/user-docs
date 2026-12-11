@@ -699,6 +699,20 @@
               ]
             },
             {
+              "title": "MQTT",
+              "path": "mqtt",
+              "items": [
+                {
+                  "title": "Function Blocks",
+                  "path": "function-blocks"
+                },
+                {
+                  "title": "Certificates",
+                  "path": "certificates"
+                }
+              ]
+            },
+            {
               "title": "S7Comm",
               "path": "s7comm",
               "items": [

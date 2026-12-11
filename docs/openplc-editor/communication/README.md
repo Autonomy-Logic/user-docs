@@ -101,6 +101,23 @@ Documentation pages:
 
 S7Comm has no built-in authentication or encryption. Use it on trusted networks, behind a firewall, or over a VPN. If you need security, use OPC-UA instead.
 
+### MQTT
+
+MQTT is a lightweight publish and subscribe protocol for sending PLC data to IoT platforms, cloud services and other applications through a broker. The **MQTT** library, bundled with the editor, turns your PLC program into an MQTT 3.1.1 client: you call its function blocks from your logic to connect, publish, subscribe and unsubscribe. There is no configuration screen; the only MQTT setting outside the program is the project certificate list.
+
+Key capabilities:
+
+- **Four function blocks**: MQTT_CLIENT, MQTT_PUBLISH, MQTT_SUBSCRIBE and MQTT_UNSUBSCRIBE, usable in every IEC 61131-3 language.
+- **Secure by default**: TLS is on unless the program turns it off, and the broker's certificate is always checked.
+- **Project certificate list**: CA and client certificates under **Device > Certificates**, referred to by name.
+- **Runtime v4 and microcontroller boards**: the same program builds for Runtime v4 and for every board whose package declares MQTT.
+
+Documentation pages:
+
+- **[MQTT Client](mqtt/README)**: The library, targets and limits, and a first program
+- **[MQTT Function Blocks](mqtt/function-blocks)**: Inputs, outputs, error codes, and moving from the OpenPLC v3 blocks
+- **[MQTT Certificates](mqtt/certificates)**: The project certificate list
+
 ## Hardware Setup for Serial Protocols
 
 ### RS-485 for Modbus RTU
@@ -137,6 +154,8 @@ All communication protocols are configured through the project explorer in the A
 5. The new entry appears in the project explorer tree under the appropriate folder (Servers or Devices).
 6. Click the entry to open its configuration panel, where you set network parameters, data mappings, and protocol-specific options.
 
+MQTT is not added from this menu: you use the blocks of the **MQTT** library in your program. See [MQTT Client](mqtt/README).
+
 You can add multiple servers and remote devices to a single project. Each operates independently at runtime with its own connection and polling schedule.
 
 ## Protocol Support by Runtime
@@ -151,6 +170,7 @@ Not every protocol is available on every runtime target. The table below summari
 | Siemens S7Comm | Yes | Yes | No |
 | OPC-UA Server | Yes | No | No |
 | EtherCAT | Yes | No | No |
+| MQTT Client | Yes | No | Yes, on boards whose package declares MQTT |
 | DNP3 | No | Beta | No |
 | EtherNet/IP | In Development | Beta | No |
 
@@ -166,7 +186,7 @@ Runtime v3 is the legacy runtime. It supports Modbus with extended address range
 
 ### Arduino
 
-Due to hardware and memory constraints, Arduino targets only support Modbus server mode. This allows an Arduino-based PLC to expose its I/O data to a Modbus client (e.g., a SCADA system) but cannot initiate outbound connections to remote devices.
+Due to hardware and memory constraints, Arduino targets only support Modbus server mode. This allows an Arduino-based PLC to expose its I/O data to a Modbus client (e.g., a SCADA system) but cannot initiate outbound connections to remote devices. The exception is MQTT: boards whose package declares MQTT run the MQTT client blocks, within the limits of their memory class. See [Targets and limits](mqtt/README#targets-and-limits).
 
 ## Key Concepts
 
@@ -216,6 +236,7 @@ If you are unsure which protocol to use, consider the following guidelines:
 | Fine-grained access control (different permissions for operators vs. engineers) | OPC-UA Server |
 | Exposing structured data types or arrays | OPC-UA Server |
 | Communicating with Arduino-based PLCs | Modbus Server |
+| Publishing PLC data to an IoT platform or cloud service through a broker | MQTT Client |
 | Maximum simplicity with minimal configuration | Modbus Server |
 
 In many industrial deployments, both Modbus and OPC-UA run simultaneously. Modbus for device-level communication with field instruments and OPC-UA for secure, higher-level data exchange with enterprise systems.
@@ -238,3 +259,4 @@ For protocol-specific troubleshooting, see the individual documentation pages li
 - **[Modbus Overview](modbus/README)**: Start here if you are working with Modbus devices
 - **[OPC-UA Server](opc-ua/README)**: Start here for secure, modern industrial communication
 - **[Modbus Addressing](modbus/addressing)**: Deep dive into IEC-to-Modbus address mapping rules
+- **[MQTT Client](mqtt/README)**: Start here to publish and subscribe through an MQTT broker
