@@ -23,7 +23,7 @@ For an overview and a first program, see [MQTT Client](README).
 | `TLS` | BOOL | TRUE | TRUE connects over TLS. |
 | `CA_CERT` | STRING | | Name of the project certificate that verifies the broker. |
 | `CLIENT_CERT` | STRING | | Name of the project certificate the client presents, empty for none. Runtime v4 only. |
-| `CLIENT_KEY` | STRING | | Private key of the client certificate. |
+| `CLIENT_KEY` | STRING | | Private key of the client certificate. Runtime v4 only. |
 | `KEEP_ALIVE` | TIME | T#30s | MQTT keep-alive interval. |
 | `CONNECT_TIMEOUT` | TIME | T#10s | How long a connection attempt may take. |
 | `WILL_TOPIC` | STRING | | Topic of the last-will message, empty for none. |
