@@ -49,12 +49,12 @@ For an overview and a first program, see [MQTT Client](README).
 
 ## MQTT_PUBLISH
 
-**MQTT_PUBLISH** sends one message through `CLIENT` on each rising edge of `EXECUTE`.
+**MQTT_PUBLISH** sends one message through `CLIENT` on a rising edge of `EXECUTE` while `BUSY` is FALSE.
 
 | Input | Type | Default | Description |
 |---|---|---|---|
 | `CLIENT` | MQTT_CONNECTION | | The `CONNECTION` output of the **MQTT_CLIENT** whose connection the block uses. Left unbound, the block reports error code 10 (not connected). |
-| `EXECUTE` | BOOL | | Publishes on its rising edge. |
+| `EXECUTE` | BOOL | | Publishes on its rising edge while `BUSY` is FALSE. |
 | `TOPIC` | STRING | | Topic name, without wildcards. |
 | `PAYLOAD` | STRING | | Message body. |
 | `QOS` | USINT | 0 | QoS, 0 or 1. |
@@ -114,12 +114,12 @@ How a subscription lives:
 
 ## MQTT_UNSUBSCRIBE
 
-**MQTT_UNSUBSCRIBE** drops a subscription of `CLIENT` on each rising edge of `EXECUTE`. The broker then stops sending the messages of that filter.
+**MQTT_UNSUBSCRIBE** drops a subscription of `CLIENT` on a rising edge of `EXECUTE` while `BUSY` is FALSE. The broker then stops sending the messages of that filter.
 
 | Input | Type | Default | Description |
 |---|---|---|---|
 | `CLIENT` | MQTT_CONNECTION | | The `CONNECTION` output of the **MQTT_CLIENT** whose connection the block uses. |
-| `EXECUTE` | BOOL | | Unsubscribes on its rising edge. |
+| `EXECUTE` | BOOL | | Unsubscribes on its rising edge while `BUSY` is FALSE. |
 | `TOPIC_FILTER` | STRING | | The topic filter to drop, exactly as it was subscribed. |
 
 Its outputs are the same as those of **MQTT_PUBLISH**: `DONE`, `BUSY`, `ERROR` and `ERROR_ID`.

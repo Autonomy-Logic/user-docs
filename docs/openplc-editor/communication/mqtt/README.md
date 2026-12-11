@@ -23,9 +23,9 @@ The library holds four function blocks:
 | Block | What it does |
 |---|---|
 | **MQTT_CLIENT** | Holds one broker connection while its `ENABLE` input is TRUE and outputs `CONNECTION`, the handle the other three blocks use. |
-| **MQTT_PUBLISH** | Publishes one message to a topic on each rising edge of `EXECUTE`. |
+| **MQTT_PUBLISH** | Publishes one message to a topic on a rising edge of `EXECUTE` while `BUSY` is FALSE. |
 | **MQTT_SUBSCRIBE** | Subscribes to a topic or topic filter and hands each received message to the program, with the topic it was published to. |
-| **MQTT_UNSUBSCRIBE** | Ends a subscription on each rising edge of `EXECUTE`. |
+| **MQTT_UNSUBSCRIBE** | Ends a subscription on a rising edge of `EXECUTE` while `BUSY` is FALSE. |
 
 Click a block in the **Library** panel to read its help text in the box below the tree. The [MQTT function blocks](function-blocks) page describes every input, output and error code.
 
