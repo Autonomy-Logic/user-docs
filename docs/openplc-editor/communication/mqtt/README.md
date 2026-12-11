@@ -132,7 +132,7 @@ A board offers the MQTT blocks when its installed package declares MQTT. Bare-me
 On every board:
 
 - The broker is an IPv4 address. A host name or an IPv6 address ends with error code 9 (host name not supported).
-- Client certificates are not supported (error code 17), and the private key input takes at most 64 characters.
+- Client certificates and client keys are not supported: a non-empty `CLIENT_CERT` or `CLIENT_KEY` ends with error code 17. On a board the `CLIENT_KEY` input holds at most 64 characters.
 - At most one connection attempt starts per scan pass, shared by MQTT and the Modbus TCP master.
 - `TLS` defaults to TRUE. A board without TLS reports error code 17 (not supported on this target) and sends nothing until the program sets `TLS := FALSE`. A connection never falls back to plain TCP on its own.
 
