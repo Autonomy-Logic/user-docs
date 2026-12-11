@@ -119,7 +119,7 @@ Runtime v4 on Linux and on Windows runs the MQTT client with TLS. It checks the 
 | Topic, topic filter, broker, client ID, user name, password and certificate names | 254 characters |
 | Client private key | 2,048 characters |
 
-The editor reads the runtime version of the device and refuses to build or upload a program that uses the MQTT blocks to a Runtime v4 older than 4.4.1, naming that minimum version. Release 4.4.1 itself passes this check but does not include MQTT, so on a device running 4.4.1 the program fails when the device builds it. Update the device to a Runtime v4 release that includes MQTT before you upload an MQTT program.
+The editor reads the runtime version of the device and refuses to build or upload a program that uses the MQTT blocks to a Runtime v4 older than 4.4.1, naming that minimum version. Release 4.4.1 passes this check but does not include MQTT, so it cannot run a program that uses the MQTT blocks. Update the device to a Runtime v4 release that includes MQTT.
 
 ### Simulator
 
@@ -142,7 +142,7 @@ On the boards with TLS:
 - The broker's certificate must list the broker's IPv4 address as an IP subject alternative name. A certificate that lists only a host name is refused with error code 4.
 - A board has no network time, so it checks certificate expiry against the time the firmware was built. A certificate that expired before the build is refused; a certificate renewed after the build is accepted. Expiry after the build and revocation are not detected.
 - The build carries the project certificate list to the device. After you add, replace or remove a certificate, build and upload the program again.
-- A board keeps the certificates and the key of its last build until it is rebuilt. To retire a compromised client key or CA certificate, remove or replace it in every project that names it, then rebuild and upload each board built from those projects. A board that is not rebuilt keeps trusting the retired CA.
+- A board keeps the CA certificates of its last build until it is rebuilt, and it does not check revocation. If a broker's private key is compromised, the board keeps accepting that broker certificate until it is rebuilt with a CA that does not certify it. To retire such a CA, replace or remove that CA certificate in every project that names it, then rebuild and upload each board built from those projects.
 
 The limits depend on the board's memory class:
 
