@@ -41,9 +41,9 @@ For an overview and a first program, see [MQTT Client](README).
 | `ERROR_ID` | DINT | Error code of the last failure, 0 when there is none. |
 | `CONNECTION` | MQTT_CONNECTION | The handle the other three blocks take on their `CLIENT` input. It holds no connection before the first connect and after a disable. |
 
-> **Warning:** `TLS` defaults to TRUE. Set it to FALSE only on purpose, for a broker that does not offer TLS. Certificate checking on a TLS connection cannot be turned off.
+> **Warning:** `TLS` defaults to TRUE. Set it to FALSE only on purpose, for a broker that does not offer TLS. Certificate checking on a TLS connection cannot be turned off. With `TLS` FALSE the user name, the password and every payload travel in clear text, so use plaintext MQTT only on an isolated network.
 
-> **Warning:** `PASSWORD` and `CLIENT_KEY` written in the program travel with the project, with the upload to the device and, when the AI assistant is on, with the code context sent to the AI service.
+> **Warning:** `PASSWORD` and `CLIENT_KEY` written in the program travel with the project, with the upload to the device and, when the AI assistant is on, with the code context sent to the AI service. Deleting them from the project does not withdraw them: rotate a saved credential on the broker.
 
 ---
 
@@ -99,6 +99,8 @@ How a subscription lives:
 - After a lost connection, the client restores the subscription on its own when it reconnects.
 - To change `TOPIC_FILTER`, set the client's `ENABLE` to FALSE and back to TRUE, then give `EXECUTE` a new rising edge. Wiring `EXECUTE` to the client's `CONNECTED` output does this on each connection.
 - When the queue is full, a new message is acknowledged to the broker, dropped and counted in `LOST_COUNT`, and the call reports error code 12. A received topic or payload over the target's limit is reported with error code 11 on the next call. Both clear on the following call.
+
+> **Warning:** A received `PAYLOAD` is untrusted input: check it before your program acts on it. Broker authentication, access control lists and TLS decide who may publish to the topic.
 
 > **Tip:** Read the queue on every scan. Each call hands over at most one message, so a program that calls the block once per scan reads one message per scan.
 

@@ -43,6 +43,12 @@ You need:
 - A target that runs the MQTT client: OpenPLC Runtime v4, or a microcontroller board whose package declares MQTT (see [Targets and limits](#targets-and-limits)).
 
 > **Warning:** A broker password or a client private key is an input of **MQTT_CLIENT**, so it is part of the program. It travels with the project file, the upload to the device and, when the AI assistant is on, the code context sent to the AI service. Treat such a project as a secret.
+>
+> Deleting a password or key from the project does not withdraw it: copies remain in earlier project files, uploads and devices. When a saved credential is no longer wanted or may have leaked, change it on the broker (rotate it), then update the program.
+
+> **Warning:** With `TLS` set to FALSE, the user name, the password and every payload travel over the network in clear text, readable by anyone on the path. Use plaintext MQTT only on an isolated network.
+
+> **Warning:** A received payload is untrusted input. Any client the broker lets publish to your topic can send it, so your program must check each payload (length, format, range) before acting on it. Who may connect, publish and subscribe is decided on the broker: its authentication, its access control lists (ACLs) and TLS are your controls as integrator, and the PLC does not replace them.
 
 ---
 
@@ -113,7 +119,7 @@ Runtime v4 on Linux and on Windows runs the MQTT client with TLS. It checks the 
 | Topic, topic filter, broker, client ID, user name, password and certificate names | 254 characters |
 | Client private key | 2,048 characters |
 
-The editor refuses to build or upload a program that uses the MQTT blocks to a Runtime v4 version without MQTT support, and names the minimum version. Update the runtime on the device first.
+The editor reads the runtime version of the device and refuses to build or upload a program that uses the MQTT blocks to a Runtime v4 older than 4.4.1, naming that minimum version. Release 4.4.1 itself passes this check but does not include MQTT, so on a device running 4.4.1 the program fails when the device builds it. Update the device to a Runtime v4 release that includes MQTT before you upload an MQTT program.
 
 ### Simulator
 
@@ -136,6 +142,7 @@ On the boards with TLS:
 - The broker's certificate must list the broker's IPv4 address as an IP subject alternative name. A certificate that lists only a host name is refused with error code 4.
 - A board has no network time, so it checks certificate expiry against the time the firmware was built. A certificate that expired before the build is refused; a certificate renewed after the build is accepted. Expiry after the build and revocation are not detected.
 - The build carries the project certificate list to the device. After you add, replace or remove a certificate, build and upload the program again.
+- A board keeps the certificates and the key of its last build until it is rebuilt. To retire a compromised client key or CA certificate, remove or replace it in every project that names it, then rebuild and upload each board built from those projects. A board that is not rebuilt keeps trusting the retired CA.
 
 The limits depend on the board's memory class:
 
@@ -168,6 +175,8 @@ The boards that declare MQTT in the official packages:
 | FX3U-14M / LE3U-14M, FX3U-24MR / DollaTek | S | No |
 
 > **Note:** ESP32 WROOM, TLS included, is the only board verified on hardware. Every other board in the table is **supported, not verified on hardware**: it is checked by builds and automated tests.
+
+The Arduino MKR WiFi, Nano 33 IoT and Nano RP2040 Connect do not offer the MQTT blocks for now.
 
 ---
 

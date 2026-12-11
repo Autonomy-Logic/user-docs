@@ -47,6 +47,8 @@ When a certificate is renewed, click **Replace** on its row. The dialog keeps th
 
 Click **Remove** on the row and confirm. **MQTT_CLIENT** blocks that still use the name end with error code 5 (certificate name unknown) after the next upload.
 
+A device keeps the certificates of its last upload. To retire a compromised CA certificate, remove or replace it in every project that names it, then build and upload each of those programs again, on every board and runtime that runs them.
+
 ---
 
 ## Rules and limits
