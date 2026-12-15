@@ -110,7 +110,7 @@ Key capabilities:
 - **Four function blocks**: MQTT_CLIENT, MQTT_PUBLISH, MQTT_SUBSCRIBE and MQTT_UNSUBSCRIBE, usable in every IEC 61131-3 language.
 - **Secure by default**: TLS is on unless the program turns it off, and the broker's certificate is always checked.
 - **Project certificate list**: CA and client certificates under **Device > Certificates**, referred to by name.
-- **Runtime v4 and microcontroller boards**: the same program builds for Runtime v4 and for every board whose package declares MQTT.
+- **Runtime v4 and microcontroller boards**: the same program builds for Runtime v4 and for the microcontroller boards with a network interface and enough memory.
 
 Documentation pages:
 
@@ -170,7 +170,7 @@ Not every protocol is available on every runtime target. The table below summari
 | Siemens S7Comm | Yes | Yes | No |
 | OPC-UA Server | Yes | No | No |
 | EtherCAT | Yes | No | No |
-| MQTT Client | Yes | No | Yes, on boards whose package declares MQTT |
+| MQTT Client | Yes | No | Yes, on boards with a network interface and enough memory |
 | DNP3 | No | Beta | No |
 | EtherNet/IP | In Development | Beta | No |
 
@@ -186,7 +186,7 @@ Runtime v3 is the legacy runtime. It supports Modbus with extended address range
 
 ### Arduino
 
-Due to hardware and memory constraints, Arduino targets only support Modbus server mode. This allows an Arduino-based PLC to expose its I/O data to a Modbus client (e.g., a SCADA system) but cannot initiate outbound connections to remote devices. The exception is MQTT: boards whose package declares MQTT run the MQTT client blocks, within the limits of their memory class. See [Targets and limits](mqtt/README#targets-and-limits).
+Due to hardware and memory constraints, Arduino targets only support Modbus server mode. This allows an Arduino-based PLC to expose its I/O data to a Modbus client (e.g., a SCADA system) but cannot initiate outbound connections to remote devices. The exception is MQTT: every board offers the MQTT client blocks, within the limits of its size class, and the build stops when the board has no network or not enough memory. See [Targets and limits](mqtt/README#targets-and-limits).
 
 ## Key Concepts
 

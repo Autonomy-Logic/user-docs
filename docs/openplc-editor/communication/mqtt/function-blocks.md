@@ -19,7 +19,7 @@ For an overview and a first program, see [MQTT Client](README).
 | `PORT` | UINT | 0 | Broker port; 0 means 8883 with TLS and 1883 without. |
 | `CLIENT_ID` | STRING | | Client identifier; empty means one generated per device and per block instance. |
 | `USERNAME` | STRING | | User name, empty for none. |
-| `PASSWORD` | STRING | | Password, empty for none. |
+| `PASSWORD` | STRING | | Password, empty for none. A password needs a user name: a password with an empty `USERNAME` ends with error code 21. |
 | `TLS` | BOOL | TRUE | TRUE connects over TLS. |
 | `CA_CERT` | STRING | | Name of the project certificate that verifies the broker. |
 | `CLIENT_CERT` | STRING | | Name of the project certificate the client presents, empty for none. Runtime v4 only. |
@@ -162,7 +162,7 @@ Every STRING input and output has a fixed length set by the target (see [Targets
 | 18 | Not available in the simulator | All blocks |
 | 19 | Connection lost | All blocks |
 | 20 | Connection refused by the broker | MQTT_CLIENT |
-| 21 | Invalid input: empty broker or topic, QoS above 1, wildcard in a publish topic, or malformed filter | All blocks |
+| 21 | Invalid input: empty broker or topic, QoS above 1, wildcard in a publish topic, malformed filter, or a password without a user name | All blocks |
 
 Broker, network and certificate failures never stop the PLC. They show only on the block outputs and in the runtime log, and passwords and private keys never appear in either.
 
