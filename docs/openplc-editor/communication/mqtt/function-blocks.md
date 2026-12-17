@@ -19,11 +19,11 @@ For an overview and a first program, see [MQTT Client](README).
 | `PORT` | UINT | 0 | Broker port; 0 means 8883 with TLS and 1883 without. |
 | `CLIENT_ID` | STRING | | Client identifier; empty means one generated per device and per block instance. |
 | `USERNAME` | STRING | | User name, empty for none. |
-| `PASSWORD` | STRING | | Password, empty for none. A password needs a user name: a password with an empty `USERNAME` ends with error code 21. |
+| `PASSWORD` | STRING | | Password, empty for none. A password needs a user name: a password with an empty `USERNAME` ends with error code 21. The debugger does not show it. |
 | `TLS` | BOOL | TRUE | TRUE connects over TLS. |
 | `CA_CERT` | STRING | | Name of the project certificate that verifies the broker. |
 | `CLIENT_CERT` | STRING | | Name of the project certificate the client presents, empty for none. Runtime v4 only. |
-| `CLIENT_KEY` | STRING | | Private key of the client certificate. Runtime v4 only. |
+| `CLIENT_KEY` | STRING | | Private key of the client certificate, as PEM text. Runtime v4 only. Up to 2,048 characters: a longer key is cut to 2,048 characters and fails the key check with error code 6, not 11. The debugger does not show it. |
 | `KEEP_ALIVE` | TIME | T#30s | MQTT keep-alive interval. |
 | `CONNECT_TIMEOUT` | TIME | T#10s | How long a connection attempt may take. |
 | `WILL_TOPIC` | STRING | | Topic of the last-will message, empty for none. |
@@ -36,14 +36,14 @@ For an overview and a first program, see [MQTT Client](README).
 | Output | Type | Description |
 |---|---|---|
 | `CONNECTED` | BOOL | TRUE while connected to the broker. |
-| `BUSY` | BOOL | TRUE while connecting. |
+| `BUSY` | BOOL | TRUE while a connection attempt runs, the first one or a retry. On Runtime v4 it is also TRUE for a single call that finds the runtime working on the connection, with `CONNECTED` unchanged; a change of `ENABLE` is then applied on a later call. Use `CONNECTED`, not `NOT BUSY`, to tell that the client is connected. |
 | `ERROR` | BOOL | TRUE while the last failure stands, until the client connects or is disabled. |
 | `ERROR_ID` | DINT | Error code of the last failure, 0 when there is none. |
 | `CONNECTION` | MQTT_CONNECTION | The handle the other three blocks take on their `CLIENT` input. It holds no connection before the first connect and after a disable. |
 
 > **Warning:** `TLS` defaults to TRUE. Set it to FALSE only on purpose, for a broker that does not offer TLS. Certificate checking on a TLS connection cannot be turned off. With `TLS` FALSE the user name, the password and every payload travel in clear text, so use plaintext MQTT only on an isolated network.
 
-> **Warning:** `PASSWORD` and `CLIENT_KEY` written in the program travel with the project, with the upload to the device and, when the AI assistant is on, with the code context sent to the AI service. Deleting them from the project does not withdraw them: rotate a saved credential on the broker.
+> **Warning:** `PASSWORD` and `CLIENT_KEY` written in the program travel with the project, with the upload to the device and, when the AI assistant is on, with the code context sent to the AI service. Deleting them from the project does not withdraw them: rotate a saved credential on the broker. The debugger shows neither `PASSWORD` nor `CLIENT_KEY`.
 
 ---
 
@@ -130,7 +130,7 @@ As with **MQTT_PUBLISH**, a rising edge of `EXECUTE` while `BUSY` is TRUE is ign
 
 ## Text lengths
 
-Every STRING input and output has a fixed length set by the target (see [Targets and limits](README#targets-and-limits)). A value over the target's limit is refused with error code 11, never cut and sent.
+Every STRING input and output has a fixed length set by the target (see [Targets and limits](README#targets-and-limits)). A value over the target's limit is refused with error code 11, never cut and sent. `CLIENT_KEY` is the exception: on Runtime v4 a key over 2,048 characters is cut and fails the key check with error code 6 (see [MQTT_CLIENT](#inputs)).
 
 > **Warning:** Assigning a block output, such as `PAYLOAD`, to a shorter STRING variable of your program cuts the text, as IEC 61131-3 assignment does. Declare your variables long enough for the messages you expect.
 
@@ -147,7 +147,7 @@ Every STRING input and output has a fixed length set by the target (see [Targets
 | 3 | Authentication refused (user name or password) | MQTT_CLIENT |
 | 4 | Certificate invalid | MQTT_CLIENT |
 | 5 | Certificate name unknown: `CA_CERT` or `CLIENT_CERT` names no certificate of the project list | MQTT_CLIENT |
-| 6 | Client key does not match the client certificate | MQTT_CLIENT |
+| 6 | Client key does not match the client certificate, also for a key over 2,048 characters on Runtime v4 | MQTT_CLIENT |
 | 7 | A client certificate requires TLS | MQTT_CLIENT |
 | 8 | TLS handshake failed | MQTT_CLIENT |
 | 9 | Host name not supported (boards take an IPv4 address) | MQTT_CLIENT |

@@ -42,7 +42,7 @@ You need:
 - When the broker uses TLS with a certificate signed by a private CA, that CA certificate as a PEM file. See [MQTT certificates](certificates).
 - A target that runs the MQTT client: OpenPLC Runtime v4, or a microcontroller board with a network interface and enough memory (see [Targets and limits](#targets-and-limits)).
 
-> **Warning:** A broker password or a client private key is an input of **MQTT_CLIENT**, so it is part of the program. It travels with the project file, the upload to the device and, when the AI assistant is on, the code context sent to the AI service. Treat such a project as a secret.
+> **Warning:** A broker password or a client private key is an input of **MQTT_CLIENT**, so it is part of the program. It travels with the project file, the upload to the device and, when the AI assistant is on, the code context sent to the AI service. Treat such a project as a secret. The debugger shows neither `PASSWORD` nor `CLIENT_KEY`.
 >
 > Deleting a password or key from the project does not withdraw it: copies remain in earlier project files, uploads and devices. When a saved credential is no longer wanted or may have leaked, change it on the broker (rotate it), then update the program.
 
@@ -98,7 +98,7 @@ The console shows the build. On a Runtime v4 target it reports the certificate l
 - **Nothing waits on the network inside the scan.** An operation starts on one call and reports its result on later calls through `BUSY`, `DONE`, `ERROR` and `ERROR_ID`. A broker that is down, slow or refusing never stops the PLC.
 - **Reconnection is automatic.** While `ENABLE` stays TRUE, a client that loses or fails its connection retries after 1, 2, 4, 8 and 16 seconds, then every 30 seconds, and restores its subscriptions with no action from the program. Setting `ENABLE` to FALSE closes the connection and stops the retries.
 - **MQTT 3.1.1, QoS 0 and 1.** QoS 2 is not offered. Every connection starts a clean session. Keep-alive is 30 seconds and the connection timeout 10 seconds unless you set them. A last-will message is optional.
-- **Nothing is cut silently.** A topic, text or payload longer than the target's limit is refused with error code 11 (too long), never cut and sent. A received message that does not fit is reported the same way.
+- **Nothing is cut silently.** A topic, text or payload longer than the target's limit is refused with error code 11 (too long), never cut and sent. A received message that does not fit is reported the same way. The client private key is the exception: on Runtime v4 a key over 2,048 characters fails the key check with error code 6.
 - **One list of error codes on every target.** What a target cannot do is reported with an error code, never by a different block interface, so one program builds for every supported target.
 - Connection state shows only through the block outputs and the runtime log. No screen shows it.
 
@@ -117,9 +117,9 @@ Runtime v4 on Linux and on Windows runs the MQTT client with TLS. It checks the 
 | Queued messages per subscription | 16 |
 | Payload | 1,024 bytes |
 | Topic, topic filter, broker, client ID, user name, password and certificate names | 254 characters |
-| Client private key | 2,048 characters |
+| Client private key | 2,048 characters (a longer key fails the key check with error code 6) |
 
-The editor reads the runtime version of the device and refuses to build or upload a program that uses the MQTT blocks to a Runtime v4 older than 4.4.1, naming that minimum version. Release 4.4.1 passes this check but does not include MQTT, so it cannot run a program that uses the MQTT blocks. Update the device to a Runtime v4 release that includes MQTT.
+The MQTT blocks need Runtime v4 4.4.2 or later. The editor reads the runtime version of the device and refuses to build or upload a program that uses the MQTT blocks to an older Runtime v4, naming that minimum version. Update the device to Runtime v4 4.4.2 or later.
 
 ### Simulator
 
