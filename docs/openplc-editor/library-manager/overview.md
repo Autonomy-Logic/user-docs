@@ -31,6 +31,7 @@ The bundled set is always present:
 | `iec-std-functions` | The IEC standard function catalogue (type conversion, arithmetic, time, bit, comparison, string). |
 | `iec-standard-fb` | IEC standard function blocks: SR, RS, SEMA, R_TRIG, F_TRIG, CTU/CTD/CTUD (+ type variants), TP, TON, TOF. |
 | `additional-function-blocks` | Process-control extras: RTC, INTEGRAL, DERIVATIVE, PID, RAMP, HYSTERESIS. |
+| `MQTT` | MQTT 3.1.1 client function blocks: MQTT_CLIENT, MQTT_PUBLISH, MQTT_SUBSCRIBE, MQTT_UNSUBSCRIBE. See [MQTT Client](../communication/mqtt/README). |
 | `oscat-basic` | The OSCAT Basic library (see [oscat.de](https://www.oscat.de) for upstream documentation). |
 
 ## Project libraries
