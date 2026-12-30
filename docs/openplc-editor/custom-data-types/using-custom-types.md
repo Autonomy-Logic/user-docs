@@ -4,10 +4,11 @@ Once you've defined a custom data type, it joins the base types in every type pi
 
 ## In the variables editor
 
-Open any POU's variable table (or the Resource's Global Variables section) and click the **Type** cell. The dropdown shows three categories you'll care about for custom types:
+Open any POU's variable table (or the Resource's Global Variables section) and click the **Type** cell. The dropdown shows these categories you'll care about for custom types:
 
 - **Base types**: `BOOL`, `INT`, `REAL`, `TIME`, …
 - **User data types**: everything you've defined in this project's Data Types section.
+- **Library Data Type**: the structures and enumerations declared by the libraries the project uses, grouped by library. They are used exactly like your own.
 - **Array**: opens a sub-dialog to define an *inline* array. For arrays you only need once; reusable arrays should be defined in Data Types.
 
 Pick a User Data Type. The variable now has that type, and you can use it in the body code or in a graphical block.

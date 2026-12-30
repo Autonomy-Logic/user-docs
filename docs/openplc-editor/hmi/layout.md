@@ -18,7 +18,7 @@ Every widget sits in a container. There are three kinds:
 |---|---|
 | **Vertical stack** | Side by side, left to right. |
 | **Horizontal stack** | Top to bottom. |
-| **Diagram** | Freely, at positions you choose, scaled as a whole. For process graphics. |
+| **Diagram** | Freely, at positions you choose, each at the size you give it. For process graphics. |
 
 Stacks nest. The Overview screen above is a horizontal stack (the screen, top to bottom) holding a title, a row for the process widgets and a row for the commands. Each row is a vertical stack.
 
@@ -87,11 +87,29 @@ Any element can also keep its size within limits with **MinWidth**, **MaxWidth**
 
 ## Diagrams
 
-A **Diagram** is for process graphics, where position matters: pumps, valves, tanks and the pipes between them. In a diagram you place symbols at an **X** and **Y** on a grid instead of in a stack. The diagram scales the whole drawing to the room it gets, so it still fits any display, with its proportions kept.
+A **Diagram** is for process graphics, where position matters: pumps, valves, tanks and the pipes between them. In a diagram you place symbols at an **X** and **Y** on a grid instead of in a stack.
 
-Drag symbols onto the diagram to place them, drag them to move them, and draw a pipe by dragging from one symbol's connection port to another's. Pipes route themselves and can be bent by dragging their corners.
+Drag symbols onto the diagram to place them and drag them to move them. Select a symbol and drag its handles to make it larger or smaller.
+
+**A diagram never changes the size of what you put in it.** Every symbol is drawn at the size it has, where you placed it, whatever the room the diagram gets and however many symbols you add. When the drawing is larger than the diagram's room, the operator drags it to see the rest.
 
 AutoSize and Span have no effect inside a diagram. The diagram itself sits in a stack and is sized by its own Span like any other element.
+
+> **Note:** A diagram written in code with both **DesignW** and **DesignH** set is a drawing of that fixed size, and is scaled to its room as a whole. Leave them at 0 for a diagram that keeps every size.
+
+### Pipes
+
+Draw a pipe by dragging from one symbol's connection port to another's. The pipe routes itself between the two ports.
+
+To give a pipe your own shape, select it. Small round points appear along it, evenly spaced. Drag any point and the pipe passes through where you leave it.
+
+![A selected pipe between two vessels, with round points along it; two of them have been dragged down and the pipe dips through them](images/pipe-points.png)
+
+On the pipe's **Layout** tab:
+
+- **Points** is how many points the selected pipe offers: 8 to start with, up to 128 for a long or intricate pipe.
+- **Routing** chooses how the pipe runs between its points: with right angles or in straight lines.
+- **Reset shape** drops your shape, and the pipe routes itself again.
 
 ---
 

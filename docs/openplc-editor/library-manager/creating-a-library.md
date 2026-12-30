@@ -142,6 +142,12 @@ When you build the library, its global variables are compiled into the `.stlib` 
 
 Save the project (Ctrl/Cmd + Shift + S) whenever you finish editing.
 
+### Sharing data types and widgets
+
+A library's **data types** reach every project that uses it: its structures and enumerations appear in the Type pickers under **Library Data Type**, in a submenu named after the library. A project declares a variable of a library structure exactly as it does with one of its own.
+
+A library can also carry **HMI widgets**. Its **+** menu offers **Widget**, and the widget is built in the same designer as in a project: see [Creating widgets](../hmi/creating-widgets). A widget can take one of the library's structures as an input, so a block, its data type and its faceplate ship together.
+
 ## 5. Compile the library
 
 When the blocks are ready, compile the library into its `.stlib` archive. Click the **Build** icon in the activity bar on the left. For a library the Build menu offers exactly two actions (there is no upload, because a library is not deployed to a runtime):

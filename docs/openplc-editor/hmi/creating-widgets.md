@@ -1,14 +1,101 @@
 # Creating widgets
 
-When the library does not have the widget you need, write your own. A **widget block** is a function block in Structured Text that draws itself in the box its container gives it. Once written, it appears in the palette and is used like any library widget: dropped on screens, bound to variables, sized by Span.
+When the library does not have the widget you need, make your own. A **widget block** appears in the palette and is used like any library widget: dropped on screens, bound to variables, sized by Span or by its handles.
 
-This page builds a battery level widget step by step. The [Widget reference](widget-reference) lists everything a widget block can use.
+There are two ways to make one:
+
+- **From other widgets**, in the designer, with no code: a pump, its speed readout and its start button become one "pump station" widget. Start here.
+- **Drawn in code**, in Structured Text, when you need a shape no widget gives you. See [A widget drawn in code](#a-widget-drawn-in-code).
 
 ---
 
-## Create the widget block
+## A widget made of other widgets
 
-Click **+** at the top of the project tree and choose **HMI Widget**. Name it `BatteryLevel`. It opens in its own tab, with the code on the left and a preview on the right, and starts as a working example (a dot that lights up):
+Click **+** at the top of the project tree and choose **HMI Widget**. Name it `PumpStation`. It opens in the designer, the same one screens use, with one lamp in it to start from.
+
+![The widget designer open on a widget named Dosing: the palette on the left, and on the canvas its parts, a tank, a pipe, a Start button and a lamp, with the lamp selected](images/widget-designer.png)
+
+The differences from a screen are few:
+
+- **Parts are placed freely.** There are no stacks inside a widget: drag a part where you want it and drag its handles to size it, as in a [diagram](layout#diagrams). Pipes connect parts the same way.
+- **The widget is as large as its parts reach.** Its top-left corner is the top-left of the canvas.
+- **The widget scales as one.** On a screen, whatever size the widget gets (from its handles in a diagram, from its Span in a stack), every part grows or shrinks with it and the drawing keeps its proportions.
+
+Build anything from the plain parts in the palette's **Shapes** group (rectangle, ellipse, polygon, line, arc), labels, and any other widget, including your own.
+
+### Inputs and outputs
+
+A widget talks to the screen through its **inputs and outputs**, like any function block. They are on the **Variables** tab of the palette, in three groups:
+
+| Kind | Use it for |
+|---|---|
+| **Input** | A value the widget shows. The screen gives it a variable or a fixed value. |
+| **In-out** | A variable the widget can change, such as a setpoint an operator types. The screen gives it a variable, and what the widget writes reaches the PLC. |
+| **Output** | Something the widget reports to the screen, such as a button of the widget being clicked. |
+
+To add one, type its **Name**, choose its **Type** (a base type such as `BOOL` or `REAL`, or one of your data types) and its kind, and click **Add**.
+
+To use one, drag it from the list onto a part, exactly as you drag a PLC variable onto a widget of a screen. Dragging input `Running` onto a lamp makes the lamp follow it.
+
+On a screen, the widget's inputs appear on its **Data** tab, each with a picker that offers only the PLC variables of its type.
+
+### Structures
+
+An input or in-out can be a structure. Give `PumpStation` one in-out `Pump` of your type `PumpData`, and the **Variables** tab lists the structure with its fields under it. Drag each field onto the part that shows it: `Pump.Running` onto the lamp, `Pump.Speed` onto the gauge, `Pump.Setpoint` onto a numeric entry.
+
+On a screen, the whole widget then takes **one** variable: pick a `PumpData` variable on its **Data** tab, or drag one from the Variables tab onto the widget.
+
+![A widget selected on a screen, with its Data tab showing one picker for its structure in-out, set to a PLC variable of that structure type](images/structure-binding.png)
+
+A structure behaves like any other variable:
+
+- The picker offers only variables of that structure type.
+- What the widget **reads** is always the PLC's current value of every field.
+- The widget **writes** only what its parts change, when they change it. An operator typing a setpoint writes `Setpoint` and nothing else.
+
+### Group what you already drew
+
+You do not have to plan a widget ahead. On a screen, select the elements that belong together (click the first, then **Shift**-click the others, on the canvas or on the **Layers** tab), click **Group into widget** at the bottom of the properties card, type a name and click **Create**.
+
+![A screen where a tank, a pump, the pipe between them and a slider have become one widget named Station1, selected as a single element, with its two bindings on the Data tab](images/group-into-widget.png)
+
+The elements, and the pipes between them, move into a new widget, and one instance of it takes their place on the screen. Nothing is lost: every variable that was bound to one of them is now bound to an input of the widget, and the screen's code for their events stays in the screen. The new widget is in the palette under **Project widgets**, ready to be dropped again.
+
+Elements can be grouped when they are in the same diagram. A pipe goes with the group only when both its ends do.
+
+### The code behind it
+
+Click **Code** at the top right to see the widget block. It is short:
+
+```st
+FUNCTION_BLOCK PumpStation EXTENDS HmiComposite
+  VAR_INPUT
+    Running : BOOL;
+  END_VAR
+  VAR_IN_OUT
+    Setpoint : REAL;
+  END_VAR
+  VAR
+    Lamp1 : HmiLamp := (X := 0, Y := 0, PrefWidth := 48, PrefHeight := 48);
+    Entry1 : HmiNumericInput := (X := 0, Y := 60);
+  END_VAR
+  Lamp1.Value := Running;
+  Entry1.Value := Setpoint;
+  IF Entry1.Changed THEN Setpoint := Entry1.NewValue; END_IF;
+END_FUNCTION_BLOCK
+```
+
+`EXTENDS HmiComposite` makes it a widget made of parts. Its parts are the elements it declares, and its code runs every frame: add your own logic there, such as a color that follows a state.
+
+---
+
+## A widget drawn in code
+
+A widget can also draw itself, in Structured Text, in the box its container gives it. This part builds a battery level widget step by step. The [Widget reference](widget-reference) lists everything such a widget can use.
+
+### Create the widget block
+
+Create an **HMI Widget** named `BatteryLevel`, click **Code**, and replace its text with a block that extends `HmiElement` instead of `HmiComposite`. From then on the widget opens with its code on the left and a preview on the right. This one is a dot that lights up:
 
 ```st
 FUNCTION_BLOCK BatteryLevel EXTENDS HmiElement

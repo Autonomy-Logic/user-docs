@@ -29,7 +29,7 @@ An HMI is made of a few kinds of items, all listed under the **HMI** branch of t
 - **Screens.** One page of the HMI, like an overview, a trend page or a settings page. Each screen is a tab you design visually or edit as code.
 - **Widgets.** The pieces you place on a screen: labels, values, lamps, gauges, tanks, buttons, switches, entries, trends, process symbols, alarm lists and more. They come from the **HMI Standard Widgets** library, which is installed with the editor.
 - **Containers.** Special widgets that hold other widgets and arrange them: stacks and diagrams. Every widget sits in a container.
-- **Widget blocks.** Your own widgets, written in Structured Text. Once written, a widget block appears in the palette next to the library widgets.
+- **Widget blocks.** Your own widgets, built in the designer from other widgets or drawn in Structured Text. A widget block appears in the palette next to the library widgets.
 - **HMI Settings.** Project-wide options: the start screen, themes, which roles may open which screens, and the options of a local panel.
 
 ---
@@ -62,7 +62,7 @@ See [Screen layout that fits any display](layout) for how this works.
 - [Screen code](screen-code): what the designer writes, navigation and actions in Structured Text.
 - [HMI Settings](hmi-settings): start screen, themes, roles and local panels.
 - [Running the HMI](running-the-hmi): opening the HMI in a browser and on a panel, and the roles that apply.
-- [Creating widgets](creating-widgets): writing your own widget blocks.
+- [Creating widgets](creating-widgets): building your own widgets from other widgets, grouping elements into one, or drawing one in code.
 - [Widget reference](widget-reference): everything a widget block can use.
 
 ---

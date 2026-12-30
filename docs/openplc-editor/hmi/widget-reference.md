@@ -114,6 +114,12 @@ The usual pattern, in `Input`: on `HMI_PtrPressed()` with `PointerOver()`, start
 
 ---
 
+## Widgets made of parts
+
+A block that extends `HmiComposite` instead of `HmiElement` is a widget made of other widgets, edited in the designer: see [Creating widgets](creating-widgets). Its parts are the elements it declares, placed at their `X` and `Y`. The widget is as large as its parts reach and scales them with its box, keeping its proportions. Its code runs every frame, after the screen's. It overrides none of the methods above.
+
+---
+
 ## Outputs and the designer
 
 The designer reads a widget's inputs and outputs to decide how to present it:
@@ -124,6 +130,8 @@ The designer reads a widget's inputs and outputs to decide how to present it:
 | A main input plus outputs **Changed** and **NewValue** | Treats it as a control: a bound variable is also written with NewValue whenever Changed is TRUE. |
 | A main BOOL output plus **Changed** | Treats it as a button: a dropped BOOL is written while it is pressed. |
 | Other BOOL outputs | Lists them as events on the **Actions** tab, like **Clicked**. |
+| An in-out (`VAR_IN_OUT`) | Offers the PLC variables of its type on the **Data** tab. The widget reads the variable every frame, and what its code assigns to the in-out is written to the PLC. A structure in-out writes only the fields that were assigned. |
+| Inputs of a structure type, or any input of a widget made of parts | Lists each on the **Data** tab with a picker of the PLC variables of that type. |
 
 Make **Changed** and event outputs TRUE for one frame only, so each operator action is handled once.
 
