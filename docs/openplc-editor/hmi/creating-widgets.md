@@ -11,33 +11,65 @@ There are two ways to make one:
 
 ## A widget made of other widgets
 
-Click **+** at the top of the project tree and choose **HMI Widget**. Name it `PumpStation`. It opens in the designer, the same one screens use, with one lamp in it to start from.
+Click **+** at the top of the project tree and choose **HMI Widget**. Name it `PumpStation`. It opens in the designer, the same one screens use, as a drawing of 320 by 320 with one lamp in it to start from.
 
-![The widget designer open on a widget named Dosing: the palette on the left, and on the canvas its parts, a tank, a pipe, a Start button and a lamp, with the lamp selected](images/widget-designer.png)
+![The widget designer open on a widget named Dosing: its variables listed on the left, and on the canvas its parts, a tank, a pipe to a pump, a Start button and a lamp, with the lamp selected and its Behavior tab open](images/widget-designer.png)
 
 The differences from a screen are few:
 
 - **Parts are placed freely.** There are no stacks inside a widget: drag a part where you want it and drag its handles to size it, as in a [diagram](layout#diagrams). Pipes connect parts the same way.
-- **The widget is as large as its parts reach.** Its top-left corner is the top-left of the canvas.
+- **The widget has a drawing size.** With no part selected, the properties card shows the widget itself, with the **Width** and **Height** of its drawing (8 to 4096). The canvas is exactly that size: a part cannot be moved or sized past its edges.
 - **The widget scales as one.** On a screen, whatever size the widget gets (from its handles in a diagram, from its Span in a stack), every part grows or shrinks with it and the drawing keeps its proportions.
 
 Build anything from the plain parts in the palette's **Shapes** group (rectangle, ellipse, polygon, line, arc), labels, and any other widget, including your own.
 
-### Inputs and outputs
+### Variables
 
-A widget talks to the screen through its **inputs and outputs**, like any function block. They are on the **Variables** tab of the palette, in three groups:
+A widget talks to the screen through its **variables**, like any function block. Click an empty spot of the canvas so that no part is selected: the properties card shows the widget, with its **Variables** under the size. Click **+ Variable** to add one. Each has the same fields as a variable of a program:
 
-| Kind | Use it for |
-|---|---|
-| **Input** | A value the widget shows. The screen gives it a variable or a fixed value. |
-| **In-out** | A variable the widget can change, such as a setpoint an operator types. The screen gives it a variable, and what the widget writes reaches the PLC. |
-| **Output** | Something the widget reports to the screen, such as a button of the widget being clicked. |
+- **Name**: click it to type another. Renaming a variable also renames it wherever the widget's code uses it.
+- **Class**: how the screen sees it.
 
-To add one, type its **Name**, choose its **Type** (a base type such as `BOOL` or `REAL`, or one of your data types) and its kind, and click **Add**.
+  | Class | Use it for |
+  |---|---|
+  | **Input** | A value the widget shows. The screen gives it a variable or a fixed value. |
+  | **In-out** | A variable the widget can change, such as a setpoint an operator types. The screen gives it a variable, and what the widget writes reaches the PLC. |
+  | **Output** | Something the widget reports to the screen, such as a button of the widget being clicked. |
+  | **Local** | A value the widget keeps for itself. The screen does not see it. |
 
-To use one, drag it from the list onto a part, exactly as you drag a PLC variable onto a widget of a screen. Dragging input `Running` onto a lamp makes the lamp follow it.
+- **Type**: a base type such as `BOOL` or `REAL`, one of your data types, or a data type of a library the project uses.
+- **Initial value**: the value it has until the screen gives another.
+
+The trash icon at the top right of a variable removes it.
+
+![The properties card of the Dosing widget with nothing selected: Width 480 and Height 240, then its variables Level (Input, REAL), Alarm (Input, BOOL) and Start (Output, BOOL), each with a trash icon, and + Variable below](images/widget-variables.png)
+
+To use a variable, drag it from the **Variables** tab of the palette onto a part, exactly as you drag a PLC variable onto a widget of a screen. Dragging input `Running` onto a lamp makes the lamp follow it.
 
 On a screen, the widget's inputs appear on its **Data** tab, each with a picker that offers only the PLC variables of its type.
+
+### Conditions
+
+A part can change with a variable without any code: a lamp that turns red above a limit, a label that hides while a pump is stopped. Select the part, open the **Behavior** tab and click **+ Condition**. A condition has four fields:
+
+- the **property** it changes, such as `OnColor` or `Visible`;
+- the **variable** it watches;
+- the **comparison**: **is**, **is not**, **above**, **at least**, **below** or **at most** a value, or **is TRUE** / **is FALSE** for an on/off variable;
+- the **value** the property takes while the comparison holds.
+
+![The Behavior tab of a lamp with one condition: OnColor, when Level is above 8.0, set to Danger, and + Condition below](images/widget-condition.png)
+
+While no condition of a property holds, the property has the value set on its own tab, which stays editable there. Several conditions on one property are tried from the top, and the first that holds wins. The trash icon removes a condition; removing the last one of a property leaves it with its normal value.
+
+Conditions work the same way on the elements of a screen, with the PLC variables. In the code they are an ordinary `IF`:
+
+```st
+IF Level > 8.0 THEN
+  Lamp1.OnColor := COLOR.Danger;
+ELSE
+  Lamp1.OnColor := COLOR.Success;
+END_IF;
+```
 
 ### Structures
 
@@ -45,7 +77,7 @@ An input or in-out can be a structure. Give `PumpStation` one in-out `Pump` of y
 
 On a screen, the whole widget then takes **one** variable: pick a `PumpData` variable on its **Data** tab, or drag one from the Variables tab onto the widget.
 
-![A widget selected on a screen, with its Data tab showing one picker for its structure in-out, set to a PLC variable of that structure type](images/structure-binding.png)
+![A widget selected on a screen, with its Data tab showing one picker for its structure in-out, open on the one PLC variable of that structure type](images/structure-binding.png)
 
 A structure behaves like any other variable:
 
@@ -68,6 +100,7 @@ Elements can be grouped when they are in the same diagram. A pipe goes with the 
 Click **Code** at the top right to see the widget block. It is short:
 
 ```st
+{attribute 'hmi_size' := '320x320'}
 FUNCTION_BLOCK PumpStation EXTENDS HmiComposite
   VAR_INPUT
     Running : BOOL;
@@ -85,7 +118,7 @@ FUNCTION_BLOCK PumpStation EXTENDS HmiComposite
 END_FUNCTION_BLOCK
 ```
 
-`EXTENDS HmiComposite` makes it a widget made of parts. Its parts are the elements it declares, and its code runs every frame: add your own logic there, such as a color that follows a state.
+`EXTENDS HmiComposite` makes it a widget made of parts, and the first line is the size of its drawing. Its parts are the elements it declares, and its code runs every frame: add your own logic there. What you write in the code view shows in the designer, and the other way round.
 
 ---
 

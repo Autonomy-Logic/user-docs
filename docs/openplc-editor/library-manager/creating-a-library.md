@@ -146,7 +146,7 @@ Save the project (Ctrl/Cmd + Shift + S) whenever you finish editing.
 
 A library's **data types** reach every project that uses it: its structures and enumerations appear in the Type pickers under **Library Data Type**, in a submenu named after the library. A project declares a variable of a library structure exactly as it does with one of its own.
 
-A library can also carry **HMI widgets**. Its **+** menu offers **Widget**, and the widget is built in the same designer as in a project: see [Creating widgets](../hmi/creating-widgets). A widget can take one of the library's structures as an input, so a block, its data type and its faceplate ship together.
+A library can also carry **HMI widgets**. Its **+** menu offers **Widget**, and the widget is built in the same designer as in a project: see [Creating widgets](../hmi/creating-widgets). A widget can take one of the library's structures as an input or in-out, so a block, its data type and its faceplate ship together: a project that uses the library declares a variable of that structure and gives it to the widget as one variable. A widget created from the **+** menu is listed in the palette of the projects that use the library. One whose file you write yourself is listed only when it names its palette group, with `{attribute 'hmi_palette' := 'Group'}` on a line before `FUNCTION_BLOCK`.
 
 ## 5. Compile the library
 
