@@ -59,7 +59,7 @@ A part can change with a variable without any code: a lamp that turns red above 
 
 ![The Behavior tab of a lamp with one condition: OnColor, when Level is above 8.0, set to Danger, and + Condition below](images/widget-condition.png)
 
-While no condition of a property holds, the property has the value set on its own tab, which stays editable there. Several conditions on one property are tried from the top, and the first that holds wins. The trash icon removes a condition; removing the last one of a property leaves it with its normal value.
+While no condition of a property holds, the property has the value set on its own tab, which stays editable there. Several conditions on one property are tried from the top, and the first that holds wins. The **×** at the top right of a condition removes it; removing the last one of a property leaves it with its normal value.
 
 Conditions work the same way on the elements of a screen, with the PLC variables. In the code they are an ordinary `IF`:
 
@@ -149,7 +149,7 @@ FUNCTION_BLOCK BatteryLevel EXTENDS HmiElement
 END_FUNCTION_BLOCK
 ```
 
-Every widget block has the same shape:
+Every widget drawn in code has the same shape:
 
 - `EXTENDS HmiElement` makes it a widget. (It can also extend another widget, to build on it.)
 - **Inputs** (`VAR_INPUT`) are its properties. They appear on the widget's properties card.
@@ -158,7 +158,7 @@ Every widget block has the same shape:
 
 ---
 
-## The box
+### The box
 
 You never choose where your widget is or how big it is. The container decides, and your widget reads the result in four values:
 
@@ -178,7 +178,7 @@ Two helpers keep the inside of your drawing in proportion:
 
 ---
 
-## Write the widget
+### Write the widget
 
 Replace the example with the battery widget:
 
@@ -227,7 +227,7 @@ The preview draws the widget once at its natural size. The dashed outline is its
 
 ---
 
-## Use it on a screen
+### Use it on a screen
 
 Your widget is now in the palette of every screen, under **Project widgets**. Drop it like any other widget, then drag a REAL variable onto it.
 
@@ -237,9 +237,9 @@ It follows the layout like the library widgets: change its Span or the display s
 
 ---
 
-## Two rules the editor checks
+### Two rules the editor checks
 
-### Positions and lengths must come from the box
+#### Positions and lengths must come from the box
 
 A drawing call with a fixed number as a position or a length cannot follow the box, so it fails the build. The code view marks the argument:
 
@@ -247,7 +247,7 @@ A drawing call with a fixed number as a position or a length cannot follow the b
 
 Write `HMI_FillRect(Left, Top, Width, Height, ...)` instead, and `Sc(20)` for a length that must look like 20 at natural size.
 
-### Drawing must stay inside the box
+#### Drawing must stay inside the box
 
 A widget that draws past its box would cover its neighbours on a screen. The preview measures what the widget draws and warns when it reaches past the box:
 
@@ -257,7 +257,7 @@ Here the circle's radius is `Width` instead of `Width / 2`. The warning says on 
 
 ---
 
-## Making a widget interactive
+### Making a widget interactive
 
 A widget can react to touch and report it, so screens can act on it. For example, a tile that reports a press:
 

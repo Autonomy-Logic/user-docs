@@ -116,7 +116,7 @@ The usual pattern, in `Input`: on `HMI_PtrPressed()` with `PointerOver()`, start
 
 ## Widgets made of parts
 
-A block that extends `HmiComposite` instead of `HmiElement` is a widget made of other widgets, edited in the designer: see [Creating widgets](creating-widgets). Its parts are the elements it declares, placed at their `X` and `Y`. The widget is as large as its parts reach and scales them with its box, keeping its proportions. Its code runs every frame, after the screen's. It overrides none of the methods above.
+A block that extends `HmiComposite` instead of `HmiElement` is a widget made of other widgets, edited in the designer: see [Creating widgets](creating-widgets). Its parts are the elements it declares, placed at their `X` and `Y`. The widget's drawing has the size its `hmi_size` attribute gives (without the attribute, as far as its parts reach), and the widget scales its parts with its box, keeping its proportions. Its code runs every frame, after the screen's. It overrides none of the methods above.
 
 ---
 
