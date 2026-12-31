@@ -43,7 +43,7 @@ A short description of yourself.
 
 ## Location
 
-Free text. City and country are the convention but it's not validated. Visible on your profile.
+Free text. City and country are the convention but it's not validated. Your location is private by default. Turn on **Show my location on my public profile** to show it on your profile.
 
 ## Time zone
 

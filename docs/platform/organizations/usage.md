@@ -4,7 +4,7 @@ The **Usage** tab is the org-level counterpart to **[Settings → Usage](../../a
 
 > Visible on **Teams**, **Education**, and **Enterprise** plans. Only the organization owner sees the ACUs tab and manages member grants.
 
-To open it, click your avatar in the top-right → **Organizations** → select your organization → **Usage** in the side-nav.
+To open it, click the workspace switcher at the bottom of the side menu → **Organizations** → select your organization → **Usage** in the side-nav.
 
 ![Org Usage tab: the Devices, vPLCs and Private projects quotas, each with its used count](images/org-usage.png)
 

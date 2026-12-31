@@ -30,6 +30,7 @@ Clicking the avatar opens the upload dialog (PNG/JPG/GIF, square, up to 2 MB). S
 - **Username**: your unique handle. 3–30 characters, lowercase + digits + `-` + `_`.
 - **Bio**: multi-line free text, up to 500 characters. Plain text.
 - **Location**: free text.
+- **Show my location on my public profile**: off by default. Turn it on to show your location on your public profile. While it is off, your location is not shown to other people.
 - **Time zone**: dropdown of IANA time zones (*UTC*, *America/New_York*, *Europe/Berlin*, *Asia/Tokyo*, etc.).
 
 A **Save changes** button at the bottom commits all of the above in one shot.
@@ -42,7 +43,7 @@ A **Save changes** button at the bottom commits all of the above in one shot.
 | Name | Profile, forum posts, commits, DMs. |
 | Username | URLs, mentions, member lists, your forum identity. |
 | Bio | Your profile. May appear in user hover-cards in the future. |
-| Location | Your profile. |
+| Location | Your profile, when **Show my location on my public profile** is on. |
 | Time zone | Local-time display of timestamps in the editor and on some platform pages. |
 
 ## Related sections

@@ -68,7 +68,7 @@ A Device is your edge machine. The Device Agent runs on it, manages your vPLCs, 
 ### 1.1 Start the New Device Wizard
 
 1. Log in to the Autonomy Edge platform at [edge.autonomylogic.com](https://edge.autonomylogic.com)
-2. On the dashboard, click **Manage devices** on the **Devices** card to open the Devices list
+2. Click **Devices** in the side menu to open the Devices list
 3. Click the **+ New Device** tile
 
 ![New Device wizard - Details step](images/add-device-step1.png)
@@ -134,7 +134,7 @@ The vPLC starts automatically. Once it is running, its card shows the uptime cou
 
 Now let's create a project for our blinking output program.
 
-1. On the dashboard, click **New** on the **Projects** card
+1. On Home, click **New project** on the **Projects** card
 2. Choose **PLC Project** and click **Next**
 3. Enter a project name (e.g., "BlinkingOutput") and click **Next**
 4. Select **Structured Text** as the programming language and click **Next**

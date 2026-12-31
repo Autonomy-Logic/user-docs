@@ -1,6 +1,6 @@
 # Projects list
 
-The projects list is where every project in a workspace lives. To open it, click **Projects** in the dashboard's left column (the **+ Manage Projects** button on the Projects card), or use the **View all** link on that same card.
+The projects list is where every project in a workspace lives. To open it, click **Projects** in the side menu, or use the **View all projects** link on the **Projects** card on Home.
 
 ![Projects list showing the Recent grid view with project cards](images/projects-recent-grid.png)
 
@@ -66,7 +66,7 @@ Clicking anywhere on the card body (not on an action icon) takes you to the proj
 
 ## Switching workspaces
 
-Each workspace has its own projects list. To see an organization's projects, open the dashboard's **Organizations** card on the right and click the organization's name; you'll land on that organization's dashboard, where the **Projects** card behaves the same as on your personal one.
+Each workspace has its own projects list. To see an organization's projects, click the **workspace switcher** at the bottom of the side menu and pick the organization; you'll land on that organization's Home, where **Projects** behaves the same as in your personal workspace.
 
 ## Where to next
 

@@ -13,13 +13,21 @@ What other people can do with your public project:
 - **Fork** it into their own workspace. The fork becomes their project; changes there don't affect yours.
 - **Open pull requests** from their fork into your project. You decide whether to merge.
 
+### Visitors without an account
+
+Someone who is not signed in can open a public project from a link, from **[search](../search)** or from the owner's public profile. They see the same project page you do, with the files, the branches, the commits and the README.
+
+![A public project page seen by a visitor who is not signed in, with Sign in and Sign up in the header](images/public-project-guest.png)
+
+A visitor without an account can read the project and click **Open in editor** to open it in the OpenPLC Editor in the browser. The **Pull Requests** and **Logs** tabs ask them to sign in first. In the editor, a visitor cannot save the project or use the AI features.
+
 What other people *cannot* do:
 
 - Push commits directly to your project unless you've added them as a collaborator.
 - See or change project settings.
 - Run vPLC deployments using your Devices.
 
-Public projects also appear in **community feeds** and may surface in **recommendations**.
+Public projects also appear on **[Explore](../community/explore)** and in **[search](../search)**.
 
 ## Private projects
 
@@ -29,7 +37,7 @@ What members of a private project can do depends on their role (covered when col
 
 Private projects do **not** appear in:
 
-- Public feed activity.
+- **Explore**.
 - Search results for users without access.
 - Your own public profile's project list.
 

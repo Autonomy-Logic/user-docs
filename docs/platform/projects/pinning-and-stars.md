@@ -47,13 +47,12 @@ Click again to unstar.
 - **On the project card** in the projects list: count next to the star icon.
 - **On the project page header**: count next to the star button.
 - **On your profile's Stars tab**: every project you've starred, in reverse chronological order.
-- **In dashboard activity feeds**: popular projects gain visibility as they accumulate stars.
+- **On Explore**: the public projects with the most stars appear on the **Most starred** shelf. See **[Explore](../community/explore)**.
 
 ### Practical uses for starring
 
 - Bookmarking public projects you might want to fork later.
 - Showing appreciation for community work.
-- Letting the platform learn your tastes for recommendations (when the *Recommended* feed filter ships).
 
 ## Pin vs star at a glance
 
@@ -64,6 +63,6 @@ Click again to unstar.
 
 ## Where to next
 
-- **See your pinned projects** → open **Projects** from the dashboard, then click **Pinned** in the left sidebar.
+- **See your pinned projects** → click **Projects** in the side menu, then click **Pinned** under it.
 - **See your starred projects** → **[Your user profile](../../account/user-profile)** → Stars tab.
 - **Make your own project public** → **[Visibility and sharing](visibility-and-sharing)**.

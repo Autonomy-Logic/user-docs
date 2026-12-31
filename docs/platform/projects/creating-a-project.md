@@ -1,12 +1,12 @@
 # Creating a project
 
-New projects are created through a three-step wizard. The wizard is the same whether you start it from the dashboard's **+ New** button or from the projects list.
+New projects are created through a three-step wizard. The wizard is the same whether you start it from Home or from the projects list.
 
 ## Open the wizard
 
 Two ways:
 
-1. **From the dashboard**: the left column **Projects** card has a blue **+ New** button at the top. Click it.
+1. **From Home**: the **Projects** card has a blue **New project** button at the top. Click it.
 2. **From the projects list**: click **+ Create new** at the top-left of the sidebar, then choose **New Project** from the dropdown.
 
 ![The Create new dropdown showing New Project, New Folder, and New Library](images/create-new-dropdown.png)
@@ -21,7 +21,7 @@ Two ways:
 |---|---|---|
 | **Project name** | Yes | Any text. Used as the project identifier. Two projects in the same workspace can't share a name. |
 | **Select folder** | No | Leave as **Root (/)** to put the project at the top level. Otherwise pick one of your existing folders. Folders are visible in the left sidebar of the projects list and help group related projects. |
-| **Description** | No | Free text. Shown on the project card in the projects list and in feed activity items. You can edit it later. |
+| **Description** | No | Free text. Shown on the project card in the projects list, on Explore and in search results. You can edit it later. |
 
 Click **Next** to continue.
 
@@ -82,8 +82,7 @@ The platform did the following on the server side:
 
 1. Created an empty git repository for your project.
 2. Made an **initial commit** authored by `Autonomy Edge` containing the project skeleton: `programs/`, `functions/`, `function-blocks/`, `devices/`, and `project.json` with the language and cycle time you chose.
-3. Set the visibility flag.
-4. Added the project to your dashboard feed (so other people see "{you} created a public project" if it's public).
+3. Set the visibility flag. A public project can show up on **[Explore](../community/explore)**.
 
 If you go to the **Code** tab now you'll see the file tree pre-populated and a single commit named *Initial commit* in the commit summary bar. You're ready to open the project in the editor and start writing logic.
 

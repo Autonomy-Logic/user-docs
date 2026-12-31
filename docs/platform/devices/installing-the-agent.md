@@ -15,7 +15,7 @@ The number of Devices you can pair at once is governed by your plan, see **[Plan
 
 ## Step 1, Open the wizard
 
-In the web app, open the **[Devices list](devices-list)** (from the dashboard, click **Manage devices** on the Devices card). Click the **+ New Device** tile (the dashed card with a plus icon).
+In the web app, open the **[Devices list](devices-list)** (click **Devices** in the side menu). Click the **+ New Device** tile (the dashed card with a plus icon).
 
 The wizard opens on a dedicated page.
 

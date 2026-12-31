@@ -1,12 +1,12 @@
 # Organization dashboard
 
-Each organization has its own dashboard, with the same layout as your personal dashboard but scoped to that organization's projects, Devices, and members.
+Each organization has its own **Home**, with the same layout as your personal one but scoped to that organization's projects and Devices.
 
-![Org dashboard for Autonomy-Mine: the org's projects and Devices on the left, the org's activity feed in the center, Latest Topics on the right](images/org-dashboard.png)
+![Home of the Acme Automation organization, with the same side menu and cards as the personal Home](images/org-dashboard.png)
 
 ## How to get there
 
-From your personal dashboard, find the **Organizations** card on the right column and click the organization's name. The page layout is intentionally identical to your personal dashboard so you don't have to relearn anything.
+Click the **workspace switcher** at the bottom of the side menu and pick the organization. The layout is intentionally identical to your personal Home so you don't have to relearn anything.
 
 ## Top banner: "no active plan yet"
 
@@ -18,34 +18,27 @@ A **View plans** button on the right takes you to the org's billing tab where yo
 
 The banner disappears once the org has an active plan. See **[Org billing](billing)**.
 
-## Left column
+## The side menu and the cards
 
-Same shape as the personal dashboard:
+The side menu has the same entries as on your personal Home: **Home**, **Projects**, **Devices**, **Deployments**, **AI credits**, **Licenses**, **Explore** and **Forum**. The workspace switcher at the bottom shows the organization's name.
 
-- **Projects** card with **+ New** button: lists the org's projects (or "No recent projects" if there are none yet) and a **View all** link.
-- **Devices** card with **Manage devices** button: lists the org's Devices.
+The cards are the same too:
 
-Note the difference from your personal dashboard: nothing here is yours individually. Everything belongs to the org.
+- **Projects** card with a **New project** button: lists the org's projects (or **No projects yet**) and a **View all projects** link.
+- **Devices** card with an **Add device** button: lists the org's Devices and a **View all devices** link.
+- **Forum** card with the latest forum topics and an **Open forum** button. The forum is global, so it shows the same topics in every workspace.
+- **AI credits** card.
 
-## Center column: activity feed
-
-Same feed format as personal, but scoped to the organization: members creating and updating the org's projects, starring them, and opening pull requests on them.
-
-The **Filter** dropdown is also present, with **Relevant** by default, and **Recommended** and **Popular** as the other options.
-
-## Right column
-
-- **Latest Topics** card with the three most recent forum topics. Forum is global, so it shows the same items regardless of which workspace you're in.
-- **View Forum** button at the bottom.
+Note the difference from your personal Home: nothing here is yours individually. The projects and Devices belong to the org.
 
 ## What is NOT here
 
-You won't find member management on this page. Members, Invitations, Invite Links, Teams, Billing, and History all live on the **organization management** page. The dashboard is for day-to-day work; the management page is for governance.
+You won't find member management on this page. Members, Invitations, Invite Links, Teams, Billing, and History all live on the **organization management** page. Home is for day-to-day work; the management page is for governance.
 
-To open org management, click your avatar in the top-right → **Organizations** → select the organization.
+To open org management, click the workspace switcher at the bottom of the side menu → **Organizations** → select the organization. While you are there, the organization's own menu replaces the side menu. Click **Back to Dashboard** to return.
 
 ## Where to next
 
 - **Manage members and settings** → **[Org profile](org-profile)**, **[Members and roles](members-and-roles)**.
 - **Pay for a plan** → **[Org billing](billing)** and **[Pricing](../../plans-and-billing/pricing)**.
-- **Create the org's first project** → from the org dashboard, click **+ New** on the Projects card. See **[Creating a project](../projects/creating-a-project)**.
+- **Create the org's first project** → on the org's Home, click **New project** on the Projects card. See **[Creating a project](../projects/creating-a-project)**.

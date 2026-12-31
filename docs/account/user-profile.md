@@ -6,6 +6,14 @@ To open your own profile, click your avatar in the top-right and choose **My Pro
 
 ![Profile page, avatar, contribution graph, streaks, README placeholder](images/profile-overview.png)
 
+## What visitors without an account see
+
+Someone who is not signed in sees a shorter version of your profile: your avatar, your name, your username, your location (only if you chose to show it) and your public projects. Your email address is never shown.
+
+![Public profile seen by a visitor who is not signed in, with the name, username, location and public projects](images/public-profile-guest.png)
+
+Your location stays hidden unless you turn on **Show my location on my public profile** in **[Settings → Profile](settings/profile)**.
+
 ## Left column, identity
 
 - **Avatar**: a circle with your initials by default. Click the small pencil to upload an image. See **[Editing your profile](editing-your-profile)**.

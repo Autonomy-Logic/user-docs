@@ -160,7 +160,7 @@ Virtual PLC. A Docker container running the OpenPLC runtime on a **Device**. Has
 
 ## Workspace
 
-The unit of scoping for projects and Devices. Each user has a personal workspace; each organization is a workspace. Switch between them from the dashboard's **Organizations** card.
+The unit of scoping for projects and Devices. Each user has a personal workspace; each organization is a workspace. Switch between them with the workspace switcher at the bottom of the side menu.
 
 ## Where to next
 

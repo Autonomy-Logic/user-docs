@@ -8,7 +8,7 @@ Three entry points, all go to the same place:
 - **[Pricing page](https://edge.autonomylogic.com/pricing).** Open from the user menu's *Pricing* link.
 - **Plan-limit modal.** Click **Upgrade plan** when you hit a limit.
 
-For organization plans, open the organization (avatar menu → **Organizations** → select the org) and use its **Billing** tab.
+For organization plans, open the organization (workspace switcher at the bottom of the side menu → **Organizations** → select the org) and use its **Billing** tab.
 
 ## Upgrading
 

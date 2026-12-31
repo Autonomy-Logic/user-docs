@@ -1,43 +1,37 @@
 # Search
 
-A single **Search projects or users** field lives in the header on the dashboard and feed pages. It's the fastest way to find a project you remember by name or a user you've interacted with.
+The **Search projects and people** field lives in the header of every page. It is the fastest way to find a public project you remember by name or a person you have interacted with. It also works when you are not signed in.
+
+## How to search
+
+1. Click **Search projects and people** in the header.
+2. Type a name and press **Enter**.
+
+The results page opens, titled **Results for** followed by what you typed.
+
+![Search results page listing the projects that match the search](images/search-results.png)
+
+The same search is available from the **Search public projects and people** box on **[Explore](community/explore)**.
 
 ## What it searches
 
-The header search is scoped to two entity types:
-
-- **Projects**: public projects across the platform plus your accessible private projects (your own and any in organizations you belong to).
-- **Users**: display names and usernames.
+- **Projects**: public projects across the platform. Each result shows the owner and the project name, the description and the star count.
+- **People and organizations**: display names and usernames.
 
 It does **not** search:
 
+- Private projects.
 - Forum content. Use the forum's own search (on the forum home or any board).
 - Commit messages.
 - File contents inside projects.
-- Organization names. (Use the **[organizations list](organizations/overview)** for that.)
 
-## Results
-
-As you type, results appear inline below the search box:
-
-- A section for **Projects** with up to 5 matches, each shown as a card (cover image, name, description, owner, public/private badge).
-- A section for **Users** with up to 5 matches, each shown as a row (avatar, name, username).
-
-Click a result to navigate. Hit Escape or click the **×** to clear.
-
-For more results than the inline preview shows, click **See all results** to land on a full results page.
-
-## Tips for better matches
-
-- **Project IDs**: pasting a short ID (like `cmj4dy45y...`) finds the exact project.
-- **Owner-prefixed names**: typing `thiagoralves/edf-demo` narrows to projects under that owner.
-- **Username with @**: typing `@thiagoralves` jumps straight to user results.
+Click a result to open the project page or the profile.
 
 ## Per-section search
 
-Some sections have their own search box that's better-scoped than the header search:
+Some sections have their own search box that is better scoped than the header search:
 
-- **Projects list**: search the current workspace's projects only.
+- **Projects list**: search the current workspace's projects only, private ones included.
 - **Forum**: search topics across categories.
 - **Forum board**: search topics in one category.
 - **Org Members tab**: search members in the org.
@@ -45,14 +39,8 @@ Some sections have their own search box that's better-scoped than the header sea
 
 Use those when you know which surface to look on.
 
-## Limitations
-
-- **No advanced operators** (no `is:public`, `owner:`, language filters, etc.) today. Power-user filters are a planned addition.
-- **Private results** are limited to things you have access to. Other people's private projects won't appear in your results.
-- **Search history** is not surfaced. Use bookmarks or the URL bar's autocomplete for recurring lookups.
-
 ## Where to next
 
-- **Find a project by browsing instead** → **[Projects list](projects/projects-list)**.
+- **Find a project by browsing instead** → **[Projects list](projects/projects-list)** or **[Explore](community/explore)**.
 - **Find a person to message** → **[Members directory](forum/members)**.
 - **Look up keyboard shortcuts** → **[Reference → Keyboard shortcuts](../reference/keyboard-shortcuts)**.
