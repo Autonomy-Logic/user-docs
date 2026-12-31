@@ -84,6 +84,7 @@ A structure behaves like any other variable:
 - The picker offers only variables of that structure type.
 - What the widget **reads** is always the PLC's current value of every field.
 - The widget **writes** only what its parts change, when they change it. An operator typing a setpoint writes `Setpoint` and nothing else.
+- A structure can hold arrays and other structures, up to 1024 values in all and six levels deep. A larger one, or one with an array whose bounds are not numbers, stops the build with a message that names it.
 
 ### Group what you already drew
 
