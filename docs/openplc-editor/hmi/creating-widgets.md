@@ -59,7 +59,7 @@ A part can change with a variable without any code: a lamp that turns red above 
 
 ![The Behavior tab of a lamp with one condition: OnColor, when Level is above 8.0, set to Danger, and + Condition below](images/widget-condition.png)
 
-While no condition of a property holds, the property has the value set on its own tab, which stays editable there. Several conditions on one property are tried from the top, and the first that holds wins. The **×** at the top right of a condition removes it; removing the last one of a property leaves it with its normal value.
+While no condition of a property holds, the property has the value set on its own tab, which stays editable there. Several conditions on one property are tried from the top, and the first that holds wins. The **×** at the top right of a condition removes it; removing the last one of a property leaves it with its normal value. A property is either bound to a variable or given conditions, not both: remove the one to use the other.
 
 Conditions work the same way on the elements of a screen, with the PLC variables. In the code they are an ordinary `IF`:
 
@@ -93,7 +93,7 @@ You do not have to plan a widget ahead. On a screen, select the elements that be
 
 The elements, and the pipes between them, move into a new widget, and one instance of it takes their place on the screen. Nothing is lost: every variable that was bound to one of them is now bound to an input of the widget, and the screen's code for their events stays in the screen. The new widget is in the palette under **Project widgets**, ready to be dropped again.
 
-Elements can be grouped when they are in the same diagram. A pipe goes with the group only when both its ends do.
+Elements can be grouped when they are in the same diagram. A pipe goes with the group only when both its ends do. The alarm and event widgets and the other widgets fed with a whole table stay on the screen: they cannot be parts of a widget.
 
 ### The code behind it
 
@@ -119,6 +119,8 @@ END_FUNCTION_BLOCK
 ```
 
 `EXTENDS HmiComposite` makes it a widget made of parts, and the first line is the size of its drawing. Its parts are the elements it declares, and its code runs every frame: add your own logic there. What you write in the code view shows in the designer, and the other way round.
+
+A widget made of parts extends `HmiComposite` itself, not another widget made of parts. One that writes its own `Build` or `Run` method opens with its code only, like a widget drawn in code.
 
 ---
 
