@@ -10,7 +10,7 @@ Modifier convention: **Cmd** on macOS, **Ctrl** on Windows and Linux. Both are s
 |---|---|
 | **Ctrl/Cmd + J** | Toggle the **Autonomy AI** assistant panel. Open from anywhere on a protected page. |
 | **Esc** | Close the AI assistant panel (when it's open). |
-| **Ctrl/Cmd + K** | Focus the global search bar (when the dashboard or feed page is visible). |
+| **Ctrl/Cmd + K** | Open the documentation search, while the **Documentation** pages are open. The **Search projects and people** field in the header has no shortcut. |
 
 ## Navigation
 

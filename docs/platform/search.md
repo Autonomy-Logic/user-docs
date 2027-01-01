@@ -15,12 +15,12 @@ The same search is available from the **Search public projects and people** box 
 
 ## What it searches
 
-- **Projects**: public projects across the platform. Each result shows the owner and the project name, the description and the star count.
+- **Projects**: public projects across the platform. Each result shows the owner and the project name, the description and the star count. An organization project with the **Organization Public** visibility is listed only for the members of that organization.
 - **People and organizations**: display names and usernames.
 
 It does **not** search:
 
-- Private projects.
+- Private projects, your own included. To find one of yours, use the search on the **[Projects list](projects/projects-list)**.
 - Forum content. Use the forum's own search (on the forum home or any board).
 - Commit messages.
 - File contents inside projects.

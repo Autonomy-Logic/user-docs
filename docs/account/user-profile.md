@@ -1,6 +1,6 @@
 # Your user profile
 
-Your user profile is your public-facing page on Autonomy Edge. Everyone (including people without an account) can visit it and see your projects, your activity, and your contribution graph.
+Your user profile is your public-facing page on Autonomy Edge. Signed-in users see your projects, your activity, and your contribution graph. People without an account can visit it too, and see a shorter version with your public projects.
 
 To open your own profile, click your avatar in the top-right and choose **My Profile**. To visit someone else's profile, click their avatar or name anywhere on the platform.
 
@@ -46,7 +46,7 @@ Four metrics:
 - **Best day**: the day with the most contributions.
 - **Most active**: your most active day of the week.
 
-These give a sense of your patterns. They're public, like everything else on the profile.
+These give a sense of your patterns. Any signed-in user who opens your profile can see them. Visitors without an account cannot: they see only the shorter version described above.
 
 ## Projects tab
 

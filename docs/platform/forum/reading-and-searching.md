@@ -62,7 +62,7 @@ The original post is always at the top. Replies follow chronologically below it.
 
 Search exists at three levels:
 
-1. **Site-wide** (header search on the dashboard), searches projects and users, not forum content.
+1. **Site-wide** (the **Search projects and people** field in the header of every page), searches projects and people, not forum content. See **[Search](../search)**.
 2. **Forum home**: full-text search across every topic in every category.
 3. **Board**: full-text search within one category.
 

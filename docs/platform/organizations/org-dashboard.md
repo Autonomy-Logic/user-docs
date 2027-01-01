@@ -27,9 +27,10 @@ The cards are the same too:
 - **Projects** card with a **New project** button: lists the org's projects (or **No projects yet**) and a **View all projects** link.
 - **Devices** card with an **Add device** button: lists the org's Devices and a **View all devices** link.
 - **Forum** card with the latest forum topics and an **Open forum** button. The forum is global, so it shows the same topics in every workspace.
-- **AI credits** card.
+- **AI credits** card, with the organization's credits.
+- **Licenses** card. It shows the same numbers as on your personal Home, because licenses belong to your account and not to the organization. See **[Licenses](../licenses/overview)**.
 
-Note the difference from your personal Home: nothing here is yours individually. The projects and Devices belong to the org.
+Note the difference from your personal Home: the projects, the Devices and the AI credits belong to the org. Only the licenses are yours individually.
 
 ## What is NOT here
 

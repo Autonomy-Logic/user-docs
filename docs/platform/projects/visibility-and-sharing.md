@@ -38,7 +38,7 @@ What members of a private project can do depends on their role (covered when col
 Private projects do **not** appear in:
 
 - **Explore**.
-- Search results for users without access.
+- **[Search](../search)** results, for anyone. To find your own private projects, use the search on the **[Projects list](projects-list)**.
 - Your own public profile's project list.
 
 ## Setting visibility

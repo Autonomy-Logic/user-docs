@@ -17,7 +17,7 @@ Each project card shows the owner and the project name, the description, the sta
 
 Each member card shows the person's name and username. Click it to open their **[profile](../../account/user-profile)**, or click **Follow** to follow them without leaving the screen. Your own card has no **Follow** button.
 
-Only public projects appear here. Private projects never show up on Explore, in search results for people without access, or on a public profile.
+Only public projects appear here. Private projects never show up on Explore, in **[search](../search)** results, or on a public profile.
 
 ## Where to next
 

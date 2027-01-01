@@ -14,15 +14,15 @@ You need at least one **available** license of the right kind. See **[Buying lic
 
 This is the easiest way, because the editor identifies the device for you.
 
-1. In the OpenPLC Editor, connect to the runtime you want to license and start the license purchase from there. The editor opens a page on Autonomy Edge in your browser, with the device already filled in.
-2. Sign in if you are asked to.
+1. In the OpenPLC Editor, connect to the runtime you want to license. When the runtime has no commercial license, the editor opens a **No commercial license** dialog.
+2. Click **Buy licences** in that dialog. If you dismissed it, click the **GPLv3** license status shown for the connected runtime and then **Buy licences**. The editor opens a page on Autonomy Edge in your browser, with the device already filled in. Sign in if you are asked to.
 3. The page tells you how many unused licenses you already own. Click **Use one of my licenses**.
 
    ![Purchase page showing that you already own an unused license, with the Use one of my licenses button](images/use-owned-license.png)
 
 4. The page confirms with **License assigned**.
 
-The OpenPLC Editor installs the license on its next connection to the runtime. Nothing has to be downloaded or copied by hand.
+Back in the OpenPLC Editor, the license status reads **Waiting for purchase…**. The editor keeps checking for up to ten minutes and installs the license on the runtime by itself; the status then reads **Commercial license**. If that time runs out, the editor installs the license the next time it connects to that runtime. Nothing has to be downloaded or copied by hand.
 
 > **Tip:** If you have no available license, the same page lets you buy one for that device with **Buy license**.
 

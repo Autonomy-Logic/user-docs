@@ -55,7 +55,7 @@ Clicking the avatar circle in the header opens the user menu:
 The items, top to bottom:
 
 - **Your name, username and plan badge**.
-- **Switch context**: your personal workspace and each organization you belong to. Click one to switch to it.
+- **Switch context**: the other workspaces you can switch to. While you are in your personal workspace it lists each organization you belong to; while you are in an organization it lists your personal workspace and your other organizations. Click one to switch to it.
 - **Profile**: your public user profile page.
 - **Pricing**: the public **[pricing page](../plans-and-billing/pricing)**.
 - **Settings**: your **[account settings](../account/settings/profile)**.
@@ -68,7 +68,7 @@ The items, top to bottom:
 
 ## Switching workspaces
 
-Click the **workspace switcher** at the bottom of the side menu. It lists your personal workspace and each organization you belong to, plus an **Organizations** link to **[the organizations list](../platform/organizations/overview)**.
+Click the **workspace switcher** at the bottom of the side menu. It lists the other workspaces you can switch to (the current one is the label of the switcher itself), plus an **Organizations** link to **[the organizations list](../platform/organizations/overview)**.
 
 ![Workspace switcher open at the bottom of the side menu](images/workspace-switcher.png)
 
