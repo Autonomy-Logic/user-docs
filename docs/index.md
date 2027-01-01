@@ -20,6 +20,7 @@ If you're brand new, start with **[What is Autonomy Edge?](getting-started/what-
 - **[vPLCs](platform/vplcs/overview)**: Virtual PLC containers that host your runtime.
 - **[Organizations](platform/organizations/overview)**: Shared workspaces for teams.
 - **[Licenses](platform/licenses/overview)**: Buy commercial runtime licenses and paid vendor packages, and assign them to devices.
+- **[Academy](platform/academy/overview)**: Video courses with quizzes and certificates, when available on your account.
 - **[Explore](platform/community/explore)**: Popular and new public projects, and new members.
 - **[Forum](platform/forum/overview)**: Discussion boards and direct messages.
 - **[Notifications](platform/notifications)**: Stay on top of replies, invitations, and platform events.
