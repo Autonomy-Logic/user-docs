@@ -26,6 +26,7 @@ The menu on the left is the same on every screen of a workspace. From top to bot
 - **AI credits**: your AI credit usage. See **[AI Credit Units](../plans-and-billing/ai-credit-units)**.
 - **Licenses**: the **[Licenses](../platform/licenses/overview)** screen, where you buy and assign licenses.
 - **Explore**: public projects and new members. See **[Explore](../platform/community/explore)**.
+- **Academy**: video courses. This entry appears only when **[Autonomy Academy](../platform/academy/overview)** is available on your account.
 - **Forum**: the **[forum home](../platform/forum/overview)**.
 
 At the bottom of the menu is the **workspace switcher**, labelled with the name of the current workspace (covered below).
@@ -41,6 +42,8 @@ Home greets you with **Welcome back** and your first name, followed by five card
 - **Forum**: the latest topics in the forum. Click a topic to read it, or click **Open forum** to go to the forum home.
 - **AI credits**: how many credits you have left, with a bar that empties as you use them. **Buy credits** adds more. **Manage plan** opens your plan.
 - **Licenses**: how many of your licenses are still available to assign. **Assign** and **Buy licenses** both open the **[Licenses](../platform/licenses/overview)** screen.
+
+When **[Autonomy Academy](../platform/academy/overview)** is available on your account, a sixth card, **Academy**, sits between **Devices** and **Forum**. It lists the courses you have in progress, with **Continue** on each one, **Browse courses** and **View my courses**.
 
 ## 4. The Autonomy AI button (bottom-right)
 
@@ -78,4 +81,5 @@ When you pick an organization you land on that organization's Home, with the sam
 
 - **Start a project** → **[Creating a project](../platform/projects/creating-a-project)**.
 - **Install your first Device** → **[Installing the Device Agent](../platform/devices/installing-the-agent)** or follow the end-to-end **[Quick Start](quick-start)**.
+- **Learn with a course** → **[Autonomy Academy](../platform/academy/overview)**, when it is available on your account.
 - **Look around the community** → **[Explore](../platform/community/explore)** and the **[Forum overview](../platform/forum/overview)**.

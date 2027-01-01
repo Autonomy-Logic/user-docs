@@ -193,6 +193,20 @@
           ]
         },
         {
+          "title": "Academy",
+          "path": "academy",
+          "items": [
+            {
+              "title": "Overview",
+              "path": "overview"
+            },
+            {
+              "title": "Taking a course",
+              "path": "taking-a-course"
+            }
+          ]
+        },
+        {
           "title": "Community",
           "path": "community",
           "items": [

@@ -17,6 +17,7 @@ The same search is available from the **Search public projects and people** box 
 
 - **Projects**: public projects across the platform. Each result shows the owner and the project name, the description and the star count. An organization project with the **Organization Public** visibility is listed only for the members of that organization.
 - **People and organizations**: display names and usernames.
+- **Courses**: the title and the category of the courses of **[Autonomy Academy](academy/overview)**. Course results appear only when you are signed in and the Academy is available on your account.
 
 It does **not** search:
 
@@ -25,7 +26,7 @@ It does **not** search:
 - Commit messages.
 - File contents inside projects.
 
-Click a result to open the project page or the profile.
+Click a result to open the project page, the profile or the course page.
 
 ## Per-section search
 
