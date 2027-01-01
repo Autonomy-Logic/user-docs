@@ -9,7 +9,7 @@ Two different actions:
 
 If you're a Member or Admin, you can leave at any time.
 
-1. Open the organization's management page (click your avatar in the top-right → **Organizations** → select the organization) and switch to the **Members** tab.
+1. Open the organization's management page (click the workspace switcher at the bottom of the side menu → **Organizations** → select the organization) and switch to the **Members** tab.
 2. Find yourself in the list.
 3. Click **Leave organization**.
 4. Confirm the dialog.
@@ -18,7 +18,7 @@ What happens:
 
 - You lose access to all org projects, Devices, and vPLCs immediately.
 - Your past commits and forum posts stay attributed to you.
-- The dashboard's right-column **Organizations** card no longer shows this org.
+- The workspace switcher no longer lists this org.
 - The org's member list shows you as "Removed" in the audit log.
 
 You can rejoin later if an admin invites you again.

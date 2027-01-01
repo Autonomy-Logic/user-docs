@@ -6,7 +6,7 @@ This page walks through the full authoring flow end to end: creating the library
 
 ## 1. Create a library project
 
-From the dashboard, click **+ New**. The New Project wizard opens on the **Project Type** step. Choose **Library** (the second card) rather than **PLC Project**, then click **Next**.
+On **Home**, click **New project** on the **Projects** card. The New Project wizard opens on the **Project Type** step. Choose **Library** (the second card) rather than **PLC Project**, then click **Next**.
 
 ![New Project wizard with the Library project type selected. The card reads "A reusable component library that compiles to a .stlib archive other projects can import." The PLC Project option sits to its left](images/new-library-wizard.png)
 

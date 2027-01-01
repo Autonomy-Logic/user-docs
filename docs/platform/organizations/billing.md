@@ -2,7 +2,7 @@
 
 Organization billing is separate from personal billing. Your personal plan governs your own workspace; an organization's plan governs the organization's workspace.
 
-To open it, click your avatar in the top-right → **Organizations** → select your organization → **Billing** in the side-nav.
+To open it, click the workspace switcher at the bottom of the side menu → **Organizations** → select your organization → **Billing** in the side-nav.
 
 ![Org Billing tab with an active Teams Premium subscription](images/org-billing.png)
 

@@ -69,7 +69,7 @@ Under the hood every project is a git repository. The **download icon** on the p
 ## Common scenarios
 
 - **Migrating from the OpenPLC desktop editor.** Zip the project folder, then **Import Project** in Autonomy Edge.
-- **Trying out a community sample.** Find a public project on someone's profile or in the dashboard feed, click **Fork**, and tweak.
+- **Trying out a community sample.** Find a public project on someone's profile or on **Explore**, click **Fork**, and tweak.
 - **Sharing a private project across your two workspaces.** A private project doesn't move automatically between your personal and organization workspaces. Download it from the project page, then re-import in the other workspace.
 
 ## Where to next

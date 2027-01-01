@@ -31,7 +31,7 @@ The full anatomy of each tab is documented in **[The project page](project-page)
 
 ## The two visibility modes
 
-- **Public**: anyone, even people without an account, can read your project. They can star it and fork it. They can't push to it unless you grant them access.
+- **Public**: anyone, even people without an account, can read your project. Signed-in users can also star it and fork it. Nobody can push to it unless you grant them access.
 - **Private**: only you and people you explicitly invite can see it. Private projects require a paid plan; the Community plan can only create public projects. See **[Visibility and sharing](visibility-and-sharing)** for details.
 
 You set visibility when you **[create the project](creating-a-project)**, and you can change it later from the Settings tab once that feature lands.

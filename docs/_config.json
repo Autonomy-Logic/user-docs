@@ -175,12 +175,30 @@
           ]
         },
         {
+          "title": "Licenses",
+          "path": "licenses",
+          "items": [
+            {
+              "title": "Overview",
+              "path": "overview"
+            },
+            {
+              "title": "Buying licenses",
+              "path": "buying-licenses"
+            },
+            {
+              "title": "Assigning a license",
+              "path": "assigning-licenses"
+            }
+          ]
+        },
+        {
           "title": "Community",
           "path": "community",
           "items": [
             {
-              "title": "Feed",
-              "path": "feed"
+              "title": "Explore",
+              "path": "explore"
             },
             {
               "title": "Latest topics",
@@ -837,11 +855,11 @@
               "path": "profile"
             },
             {
-              "title": "Security \u2192 Email",
+              "title": "Security → Email",
               "path": "security-email"
             },
             {
-              "title": "Security \u2192 Password",
+              "title": "Security → Password",
               "path": "security-password"
             },
             {

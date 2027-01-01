@@ -43,7 +43,7 @@ You can change your name, username, bio, avatar, and time zone from **[Settings 
 
 ## Reading and browsing without an account
 
-You can read the forum, browse public projects, and view public user profiles without an account. To post, star, fork, or create anything, you need to sign in.
+You can read the forum, browse public projects, and view public user profiles without an account. You can also open a public project in the OpenPLC Editor, without saving it. To post, star, fork, or create anything, you need to sign in. See **[Visibility and sharing](../platform/projects/visibility-and-sharing)**.
 
 ## Deleting your account
 

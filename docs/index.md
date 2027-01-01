@@ -10,7 +10,7 @@ If you're brand new, start with **[What is Autonomy Edge?](getting-started/what-
 
 - **[What is Autonomy Edge?](getting-started/what-is-autonomy-edge)**: The product in plain language.
 - **[Creating your account](getting-started/account-and-signup)**: Sign up, verify email, sign in.
-- **[Dashboard tour](getting-started/dashboard-tour)**: The five regions of the home screen.
+- **[Dashboard tour](getting-started/dashboard-tour)**: The regions of the Home screen.
 - **[Quick start guide](getting-started/quick-start)**: Build and deploy a blinking output program end-to-end.
 
 ## Platform
@@ -19,7 +19,8 @@ If you're brand new, start with **[What is Autonomy Edge?](getting-started/what-
 - **[Devices](platform/devices/overview)**: Your edge machine, managed from the cloud through the Device Agent that runs on it.
 - **[vPLCs](platform/vplcs/overview)**: Virtual PLC containers that host your runtime.
 - **[Organizations](platform/organizations/overview)**: Shared workspaces for teams.
-- **[Community feed](platform/community/feed)**: Activity from people you follow.
+- **[Licenses](platform/licenses/overview)**: Buy commercial runtime licenses and paid vendor packages, and assign them to devices.
+- **[Explore](platform/community/explore)**: Popular and new public projects, and new members.
 - **[Forum](platform/forum/overview)**: Discussion boards and direct messages.
 - **[Notifications](platform/notifications)**: Stay on top of replies, invitations, and platform events.
 - **[Autonomy AI assistant](platform/autonomy-ai-assistant)**: In-app help powered by the platform's own docs.

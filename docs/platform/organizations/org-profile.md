@@ -2,7 +2,7 @@
 
 The **Org Profile** tab is where you set the organization's public-facing identity: name, description, logo, and contact info.
 
-To open it, click your avatar in the top-right, choose **Organizations**, and select the organization. Org Profile is the default tab.
+To open it, click the workspace switcher at the bottom of the side menu, choose **Organizations**, and select the organization. Org Profile is the default tab.
 
 ![Organization Profile tab, header, side nav, profile picture uploader, basic info form](images/org-profile.png)
 
@@ -20,7 +20,7 @@ Above the side-nav is a compact header with the org logo, name, description, mem
 
 ## Profile picture
 
-A square image that represents the organization across the platform, on the dashboard's Organizations card, in member lists, in activity feed entries.
+A square image that represents the organization across the platform, in the workspace switcher and in member lists.
 
 To upload:
 

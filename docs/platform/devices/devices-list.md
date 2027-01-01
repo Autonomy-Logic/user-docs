@@ -1,6 +1,6 @@
 # Devices list
 
-The Devices list shows every Device under the current workspace, one card per Device with live stats. Open it from the dashboard by clicking **Manage devices** on the **Devices** card.
+The Devices list shows every Device under the current workspace, one card per Device with live stats. Open it by clicking **Devices** in the side menu, or **View all devices** on the **Devices** card on Home.
 
 ![Devices list showing two Devices (SLM-RP4 active with 1 vPLC, Toradex Ivy inactive with 2 vPLCs) plus the New Device tile on the right](images/devices-list.png)
 

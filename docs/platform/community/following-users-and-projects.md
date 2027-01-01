@@ -1,6 +1,6 @@
 # Following users and projects
 
-Autonomy Edge has a light social layer: you can **follow** users, **star** projects, and (eventually) **watch** projects to get notified about new releases. The combination shapes what appears in your **[feed](feed)**.
+Autonomy Edge has a light social layer: you can **follow** users, **star** projects, and (eventually) **watch** projects to get notified about new releases. Find people and projects to follow on **[Explore](explore)**.
 
 ## Following a user
 
@@ -11,7 +11,6 @@ Open any user's profile (click their avatar or name anywhere on the platform: in
 
 What following someone does:
 
-- Their public project creations and updates appear in your feed.
 - Their follower count goes up by one.
 
 The user can see who follows them via their profile's follower list. The numbers (`N followers · M following`) are shown publicly on every profile.
