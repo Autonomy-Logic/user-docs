@@ -118,7 +118,7 @@ Select an element to open its properties card. The properties are grouped in tab
 - **Data**: the variable the widget shows.
 - **Style**: captions, units, ranges, colors, fonts and sizes.
 - **Layout**: how the element takes its room. See [Screen layout that fits any display](layout).
-- **Actions**: what happens when the operator presses it. You can **Show a screen**, **Go back**, **Sign out**, **Lock the panel**, **Calibrate touch**, **Set a variable**, **Toggle a variable**, or write your own **ST code**.
+- **Behavior**: what happens when the operator presses it. You can **Show a screen**, **Go back**, **Sign out**, **Lock the panel**, **Calibrate touch**, **Set a variable**, **Toggle a variable**, or write your own **ST code**. The same tab holds the element's **conditions**: click **+ Condition** to give a property another value while a variable meets a comparison, such as a lamp that turns red above a limit. See [Conditions](creating-widgets#conditions).
 
 For the tank station, on the **Style** tab:
 

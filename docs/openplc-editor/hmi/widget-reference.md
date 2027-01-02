@@ -114,6 +114,12 @@ The usual pattern, in `Input`: on `HMI_PtrPressed()` with `PointerOver()`, start
 
 ---
 
+## Widgets made of parts
+
+A block that extends `HmiComposite` instead of `HmiElement` is a widget made of other widgets, edited in the designer: see [Creating widgets](creating-widgets). Its parts are the elements it declares, placed at their `X` and `Y`. The widget's drawing has the size its `hmi_size` attribute gives (without the attribute, as far as its parts reach), and the widget scales its parts with its box, keeping its proportions. Its code runs every frame, after the screen's. It overrides none of the methods above.
+
+---
+
 ## Outputs and the designer
 
 The designer reads a widget's inputs and outputs to decide how to present it:
@@ -123,7 +129,9 @@ The designer reads a widget's inputs and outputs to decide how to present it:
 | A main input (`hmi_main`) | Binds a dropped variable to it. The widget shows the variable. |
 | A main input plus outputs **Changed** and **NewValue** | Treats it as a control: a bound variable is also written with NewValue whenever Changed is TRUE. |
 | A main BOOL output plus **Changed** | Treats it as a button: a dropped BOOL is written while it is pressed. |
-| Other BOOL outputs | Lists them as events on the **Actions** tab, like **Clicked**. |
+| Other BOOL outputs | Lists them as events on the **Behavior** tab, like **Clicked**. |
+| An in-out (`VAR_IN_OUT`) | Offers the PLC variables of its type on the **Data** tab. The widget reads the variable every frame, and what its code assigns to the in-out is written to the PLC. A structure in-out writes only the fields that were assigned. |
+| Inputs of a structure type, or any input of a widget made of parts | Lists each on the **Data** tab with a picker of the PLC variables of that type. |
 
 Make **Changed** and event outputs TRUE for one frame only, so each operator action is handled once.
 
@@ -153,6 +161,7 @@ Attributes go before a declaration, like `{attribute 'hmi_main'}`.
 |---|---|
 | `{attribute 'hmi_palette' := 'Group'}` | The palette group the widget appears in. A library's widgets need it to appear in the palette. Widget blocks of the project appear under **Project widgets**. |
 | `{attribute 'hmi_default' := 'AutoSize := TRUE'}` | Start values for inherited inputs, which a derived block cannot declare again. |
+| `{attribute 'hmi_size' := '320x320'}` | On a widget made of parts: the width and height of its drawing, 8 to 4096 each. The designer writes it from the widget's **Width** and **Height**. |
 
 ---
 

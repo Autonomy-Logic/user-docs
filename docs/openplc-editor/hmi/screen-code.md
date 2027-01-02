@@ -102,7 +102,7 @@ END_IF;
 | `HMI_Lock()` | On a local panel with a PIN, locks the panel until the PIN is entered again. |
 | `HMI_Calibrate()` | On a local panel with touch calibration, opens the calibration screen. |
 
-The **Actions** tab of a widget's properties writes these for you: **Show a screen**, **Go back**, **Sign out**, **Lock the panel**, **Calibrate touch**, **Set a variable**, **Toggle a variable** or your own **ST code**.
+The **Behavior** tab of a widget's properties writes these for you: **Show a screen**, **Go back**, **Sign out**, **Lock the panel**, **Calibrate touch**, **Set a variable**, **Toggle a variable** or your own **ST code**.
 
 > **Tip:** A screen only shows what someone may see. Pair a navigation button with the role grid in [HMI Settings](hmi-settings) so operators are never sent to a screen they cannot open.
 

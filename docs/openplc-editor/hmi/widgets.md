@@ -14,7 +14,7 @@ Every widget has a **main** value: the one a variable is wired to when you drop 
 |---|---|
 | **Vertical stack** | Placing widgets side by side. |
 | **Horizontal stack** | Placing widgets top to bottom. |
-| **Diagram** | Process graphics: symbols at positions on a grid, connected by pipes, scaled as a whole. |
+| **Diagram** | Process graphics: symbols at positions on a grid, connected by pipes. It keeps every symbol at its size. |
 
 Stacks have no look of their own: they arrange what they hold. See [Screen layout that fits any display](layout).
 
@@ -34,6 +34,7 @@ Plain shapes for frames, backgrounds, separators and simple graphics. Their colo
 | **Ellipse** | ![A white circle with a thin outline](images/widgets/ellipse.png) |
 | **Polygon** | ![A white triangle with a thin outline](images/widgets/polygon.png) |
 | **Line** | ![A straight horizontal line](images/widgets/line.png) |
+| **Arc** | Part of a circle's outline, from **StartAngle** to **EndAngle**, for bends and dials. |
 
 ---
 
@@ -104,7 +105,7 @@ Process symbols for P&ID style screens, usually placed in a **Diagram**. Symbols
 | **Silo** | ![The Silo symbol](images/widgets/silo.png) |
 | **Instrument** | ![The Instrument symbol](images/widgets/instrument.png) |
 
-A **Pipe** connects two symbols' ports and can show flow, as in the diagram under [Containers](#containers). The **Instrument** shows an ISA style tag bubble with its measured value under it.
+A **Pipe** connects two symbols' ports and can show flow, as in the diagram under [Containers](#containers). Select a pipe to drag the points along it and give it your own shape: see [Pipes](layout#pipes). The **Instrument** shows an ISA style tag bubble with its measured value under it.
 
 ---
 

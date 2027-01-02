@@ -125,7 +125,10 @@ Click the Type cell. The dropdown groups available types:
 - **Base types**: IEC scalars: `BOOL`, `BYTE`, `WORD`, `DWORD`, `LWORD`, `SINT`, `INT`, `DINT`, `LINT`, `USINT`, `UINT`, `UDINT`, `ULINT`, `REAL`, `LREAL`, `TIME`, `DATE`, `TIME_OF_DAY`, `DATE_AND_TIME`, `STRING`, `WSTRING`.
 - **User data types**: types you've defined in the project's **Data Types** section.
 - **Library types**: types exposed by enabled libraries. Most commonly **function block instance types** (`TON`, `CTU`, `RS`, etc.), declaring a variable as `TON` gives you a `TON` instance you can call from the body.
+- **Library Data Type**: the structures and enumerations a library declares, in one submenu per library, so two libraries' types never mix. A library with no data types is not listed.
 - **Array**: opens a sub-dialog to define an inline array (`ARRAY[0..9, 0..3] OF INT`). For arrays you reuse, define them in Data Types instead.
+
+![The Type dropdown open on Library Data Type, with one submenu per library listing that library's structures and enumerations](images/library-data-types.png)
 
 ## Table mode vs code mode
 
